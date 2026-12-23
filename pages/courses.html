@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071A33">
+
+    <title>Explore Courses | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #071A33;
+            --navy-light: #0D274A;
+            --blue: #1769E0;
+            --blue-light: #4B91F5;
+            --red: #E5484D;
+            --white: #FFFFFF;
+            --light: #F5F8FC;
+            --light-blue: #EAF2FF;
+            --gray: #64748B;
+            --dark: #172033;
+            --border: #E5EAF2;
+            --success: #16A36A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--light);
+            color: var(--dark);
+            font-family: "DM Sans", "Vazirmatn", sans-serif;
+        }
+
+        body[dir="rtl"] {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .courses-page {
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .courses-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .courses-header-inner {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand-logo img {
+            width: 155px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .courses-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .courses-nav a {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .courses-nav a:hover,
+        .courses-nav a.active {
+            color: var(--blue);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 11px 19px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .header-login {
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+        .header-register {
+            background: var(--blue);
+            color: white;
+        }
+
+        /* HERO */
+
+        .courses-hero {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(75,145,245,.25), transparent 30%),
+                linear-gradient(120deg, #071A33, #123B70);
+
+            padding: 90px 25px 105px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .courses-hero::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: -120px;
+            bottom: -250px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 30px;
+            color: #BBD7FF;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero-label i {
+            color: #FF777B;
+        }
+
+        .courses-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.15;
+            max-width: 750px;
+            margin: 0 0 20px;
+        }
+
+        .courses-hero h1 span {
+            color: #70A9FF;
+        }
+
+        .courses-hero p {
+            max-width: 650px;
+            color: #C7D6EA;
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 45px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 25px;
+            color: white;
+        }
+
+        .hero-stat span {
+            font-size: 12px;
+            color: #B6C9E2;
+        }
+
+        /* MAIN */
+
+        .courses-main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 25px 100px;
+        }
+
+        .selection-notice {
+            background: var(--light-blue);
+            border: 1px solid #D2E3FF;
+            border-radius: 14px;
+            padding: 17px 22px;
+            margin-bottom: 45px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .selection-notice.show {
+            display: flex;
+        }
+
+        .selection-notice p {
+            margin: 0;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .selection-notice strong {
+            color: var(--blue);
+        }
+
+        .selection-notice button {
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* FILTERS */
+
+        .course-filters {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            padding: 11px 22px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--gray);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .filter-btn.active {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white;
+            box-shadow: 0 5px 15px rgba(23,105,224,.2);
+        }
+
+        /* COURSE GRID */
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 45px rgba(7,26,51,.09);
+            border-color: #C9DDFB;
+        }
+
+        .course-card.hidden {
+            display: none;
+        }
+
+        .course-visual {
+            min-height: 165px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-visual::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 25px solid rgba(255,255,255,.1);
+            right: -45px;
+            top: -65px;
+        }
+
+        .visual-blue {
+            background: linear-gradient(135deg, #1769E0, #4B91F5);
+        }
+
+        .visual-navy {
+            background: linear-gradient(135deg, #071A33, #24518A);
+        }
+
+        .visual-red {
+            background: linear-gradient(135deg, #C93745, #F16C76);
+        }
+
+        .visual-purple {
+            background: linear-gradient(135deg, #6251B7, #9985E8);
+        }
+
+        .visual-green {
+            background: linear-gradient(135deg, #087B65, #32B99B);
+        }
+
+        .visual-gold {
+            background: linear-gradient(135deg, #9A6817, #E2B34F);
+        }
+
+        .course-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 17px;
+            color: white;
+            font-size: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-level {
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: white;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .course-category {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-body h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .course-description {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 70px;
+            margin: 0 0 20px;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 17px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .meta-item i {
+            color: var(--blue);
+            margin-right: 5px;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .course-format {
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .course-action {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 17px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .course-action:hover {
+            background: var(--blue);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: #A8B8CC;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* CTA */
+
+        .courses-cta {
+            margin-top: 85px;
+            padding: 55px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(75,145,245,.25), transparent 30%),
+                var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .courses-cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .courses-cta p {
+            color: #B9CBE2;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 0;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: .25s;
+        }
+
+        .cta-btn:hover {
+            background: var(--blue-light);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .courses-footer {
+            background: #041225;
+            padding: 30px 25px;
+            color: #A7B8CE;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-inner p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #A7B8CE;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* RTL */
+
+        [dir="rtl"] .courses-page {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        [dir="rtl"] .courses-hero h1,
+        [dir="rtl"] .section-heading,
+        [dir="rtl"] .course-body {
+            text-align: right;
+        }
+
+        [dir="rtl"] .course-visual::after {
+            right: auto;
+            left: -45px;
+        }
+
+        [dir="rtl"] .meta-item i {
+            margin-right: 0;
+            margin-left: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses-nav {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .courses-header-inner {
+                flex-wrap: wrap;
+                padding: 12px 18px;
+            }
+
+            .brand-logo img {
+                width: 125px;
+            }
+
+            .courses-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
+            }
+
+            .courses-nav a {
+                font-size: 12px;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+
+            .header-btn {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .courses-hero {
+                padding: 65px 20px 75px;
+            }
+
+            .courses-hero h1 {
+                font-size: 39px;
+            }
+
+            .courses-hero p {
+                font-size: 14px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .courses-main {
+                padding: 45px 18px 70px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-description {
+                min-height: auto;
+            }
+
+            .courses-cta {
+                padding: 35px 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .courses-cta h2 {
+                font-size: 25px;
+            }
+
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .courses-nav {
+                gap: 10px;
+            }
+
+            .courses-nav a {
+                font-size: 11px;
+            }
+
+            .course-meta {
+                flex-wrap: wrap;
+            }
+
+            .hero-stats {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="courses-page">
+
+    <!-- HEADER -->
+    <header class="courses-header">
+        <div class="courses-header-inner">
+
+            <a href="../index.html" class="brand-logo">
+                <img src="../assets/fluent_flow_original_blue (1).png" alt="FLUENT Flow">
+            </a>
+
+            <nav class="courses-nav">
+                <a href="../index.html">Home</a>
+                <a href="courses.html" class="active">Courses</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="header-btn header-login">Log In</a>
+                <a href="register.html" class="header-btn header-register">Join Now</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="courses-hero">
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <i class="fas fa-graduation-cap"></i>
+                YOUR JOURNEY STARTS HERE
+            </div>
+
+            <h1>
+                Explore Our <span>English Courses.</span>
+            </h1>
+
+            <p>
+                Discover the right learning path for your goals.
+                From your first English words to advanced communication
+                and international exam preparation, we help you move forward.
+            </p>
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+                    <strong>6</strong>
+                    <span>Learning Levels</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>A1–C2</strong>
+                    <span>CEFR Framework</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>Online</strong>
+                    <span>Flexible Learning</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="courses-main">
+
+        <!-- SELECTED LEVEL NOTICE -->
+        <div class="selection-notice" id="selectionNotice">
+
+            <p>
+                <i class="fas fa-check-circle"></i>
+                Your selected learning level:
+                <strong id="selectedLevelText">B1</strong>
+            </p>
+
+            <button id="clearSelection" type="button">
+                Clear Selection
+            </button>
+
+        </div>
+
+
+        <!-- SECTION TITLE -->
+        <div class="section-heading">
+
+            <span class="eyebrow">OUR PROGRAMS</span>
+
+            <h2>Find Your Perfect Course</h2>
+
+            <p>
+                Choose a program that matches your current English level,
+                learning goals, and future ambitions.
+            </p>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="course-filters" id="courseFilters">
+
+            <button class="filter-btn active" data-filter="all">All Courses</button>
+            <button class="filter-btn" data-filter="A1">A1 Beginner</button>
+            <button class="filter-btn" data-filter="A2">A2 Elementary</button>
+            <button class="filter-btn" data-filter="B1">B1 Intermediate</button>
+            <button class="filter-btn" data-filter="B2">B2 Upper-Intermediate</button>
+            <button class="filter-btn" data-filter="C1">C1 Advanced</button>
+            <button class="filter-btn" data-filter="C2">C2 Proficiency</button>
+
+        </div>
+
+
+        <!-- COURSES GRID -->
+        <div class="courses-grid" id="coursesGrid">
+
+
+            <!-- COURSE 1 -->
+            <article class="course-card" data-levels="A1 A2">
+
+                <div class="course-visual visual-blue">
+
+                    <div class="course-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+
+                    <span class="course-level">A1 – A2</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">FOUNDATION PROGRAM</span>
+
+                    <h3>General English</h3>
+
+                    <p class="course-description">
+                        Build a strong English foundation. Learn essential
+                        grammar, vocabulary, reading, writing and everyday
+                        communication.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Structured program
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Beginner
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-users"></i> Group / Private
+                        </span>
+
+                        <button class="course-action" data-course="General English">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- COURSE 2 -->
+            <article class="course-card" data-levels="B1 B2">
+
+                <div class="course-visual visual-navy">
+
+                    <div class="course-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+
+                    <span class="course-level">B1 – B2</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">COMMUNICATION PROGRAM</span>
+
+                    <h3>Speaking & Fluency</h3>
+
+                    <p class="course-description">
+                        Improve your speaking confidence, pronunciation,
+                        vocabulary and ability to communicate naturally
+                        in real-life situations.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Structured program
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Intermediate
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-users"></i> Group / Private
+                        </span>
+
+                        <button class="course-action" data-course="Speaking & Fluency">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- COURSE 3 -->
+            <article class="course-card" data-levels="B2 C1">
+
+                <div class="course-visual visual-red">
+
+                    <div class="course-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+
+                    <span class="course-level">B2 – C1</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">EXAM PREPARATION</span>
+
+                    <h3>IELTS Preparation</h3>
+
+                    <p class="course-description">
+                        Prepare for the IELTS examination with focused
+                        practice in Listening, Reading, Writing and Speaking.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Exam-focused
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Upper levels
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-user-graduate"></i> Guided learning
+                        </span>
+
+                        <button class="course-action" data-course="IELTS Preparation">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- COURSE 4 -->
+            <article class="course-card" data-levels="B2 C1">
+
+                <div class="course-visual visual-purple">
+
+                    <div class="course-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+
+                    <span class="course-level">B2 – C1</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">CAREER DEVELOPMENT</span>
+
+                    <h3>Business English</h3>
+
+                    <p class="course-description">
+                        Develop professional communication skills for
+                        meetings, interviews, presentations, emails and
+                        international workplaces.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Professional track
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Advanced
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-laptop"></i> Online learning
+                        </span>
+
+                        <button class="course-action" data-course="Business English">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- COURSE 5 -->
+            <article class="course-card" data-levels="A2 B1">
+
+                <div class="course-visual visual-green">
+
+                    <div class="course-icon">
+                        <i class="fas fa-microphone-lines"></i>
+                    </div>
+
+                    <span class="course-level">A2 – B1</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">SKILL DEVELOPMENT</span>
+
+                    <h3>Pronunciation</h3>
+
+                    <p class="course-description">
+                        Work on clear pronunciation, listening accuracy,
+                        word stress, sentence rhythm and natural speech.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Focused training
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Elementary+
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-user"></i> Personal practice
+                        </span>
+
+                        <button class="course-action" data-course="Pronunciation">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- COURSE 6 -->
+            <article class="course-card" data-levels="A1 A2 B1 B2 C1 C2">
+
+                <div class="course-visual visual-gold">
+
+                    <div class="course-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+
+                    <span class="course-level">A1 – C2</span>
+
+                </div>
+
+                <div class="course-body">
+
+                    <span class="course-category">PERSONALIZED PROGRAM</span>
+
+                    <h3>Private Coaching</h3>
+
+                    <p class="course-description">
+                        Learn with a personalized study plan designed
+                        around your individual goals, schedule and
+                        specific learning needs.
+                    </p>
+
+                    <div class="course-meta">
+
+                        <span class="meta-item">
+                            <i class="far fa-clock"></i> Flexible schedule
+                        </span>
+
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> All levels
+                        </span>
+
+                    </div>
+
+                    <div class="course-footer">
+
+                        <span class="course-format">
+                            <i class="fas fa-user-check"></i> One-to-one
+                        </span>
+
+                        <button class="course-action" data-course="Private Coaching">
+                            Select Course <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState">
+
+            <i class="fas fa-book-open"></i>
+
+            <h3>No Courses Found</h3>
+
+            <p>Try selecting another learning level.</p>
+
+        </div>
+
+
+        <!-- CTA -->
+        <section class="courses-cta">
+
+            <div>
+
+                <h2>Not Sure Where to Start?</h2>
+
+                <p>
+                    Let us help you find your current English level
+                    and choose the right learning path for your goals.
+                </p>
+
+            </div>
+
+            <a href="class-selection.html" class="cta-btn">
+                Find My Learning Path
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="courses-footer">
+
+        <div class="footer-inner">
+
+            <p>
+                © <span id="currentYear"></span> FLUENT Flow.
+                All rights reserved.
+            </p>
+
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const courseCards = document.querySelectorAll(".course-card");
+    const emptyState = document.getElementById("emptyState");
+
+    const selectionNotice = document.getElementById("selectionNotice");
+    const selectedLevelText = document.getElementById("selectedLevelText");
+    const clearSelection = document.getElementById("clearSelection");
+
+    const currentYear = document.getElementById("currentYear");
+
+    // CURRENT YEAR
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    // READ PREVIOUS SELECTION
+    let savedSelection = {};
+
+    try {
+        savedSelection = JSON.parse(
+            sessionStorage.getItem("fluentflow_selection") || "{}"
+        );
+    } catch (error) {
+        savedSelection = {};
+    }
+
+    if (savedSelection.level) {
+        selectionNotice.classList.add("show");
+        selectedLevelText.textContent = savedSelection.level;
+    }
+
+    // FILTER COURSES
+    function filterCourses(level) {
+
+        let visibleCount = 0;
+
+        courseCards.forEach(card => {
+
+            const levels = (card.dataset.levels || "")
+                .split(" ")
+                .filter(Boolean);
+
+            const shouldShow =
+                level === "all" || levels.includes(level);
+
+            card.classList.toggle("hidden", !shouldShow);
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+
+        });
+
+        emptyState.classList.toggle("show", visibleCount === 0);
+
+        filterButtons.forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.filter === level
+            );
+
+        });
+
+    }
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const selectedFilter = this.dataset.filter;
+
+            filterCourses(selectedFilter);
+
+        });
+
+    });
+
+    // AUTOMATIC FILTER BASED ON SAVED LEVEL
+    if (savedSelection.level) {
+
+        const level = savedSelection.level.toUpperCase();
+
+        const validLevels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+        if (validLevels.includes(level)) {
+            filterCourses(level);
+        }
+
+    }
+
+    // CLEAR SAVED LEVEL
+    clearSelection.addEventListener("click", function () {
+
+        selectionNotice.classList.remove("show");
+
+        const updatedSelection = {
+            ...savedSelection
+        };
+
+        delete updatedSelection.level;
+
+        sessionStorage.setItem(
+            "fluentflow_selection",
+            JSON.stringify(updatedSelection)
+        );
+
+        savedSelection = updatedSelection;
+
+        filterCourses("all");
+
+    });
+
+    // SELECT COURSE
+    document.querySelectorAll(".course-action").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const courseName = this.dataset.course;
+
+            let currentSelection = {};
+
+            try {
+                currentSelection = JSON.parse(
+                    sessionStorage.getItem("fluentflow_selection") || "{}"
+                );
+            } catch (error) {
+                currentSelection = {};
+            }
+
+            currentSelection.course = courseName;
+
+            sessionStorage.setItem(
+                "fluentflow_selection",
+                JSON.stringify(currentSelection)
+            );
+
+            window.location.href = "teachers.html";
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

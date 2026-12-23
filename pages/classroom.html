@@ -1,0 +1,2093 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Classroom | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           ROOT
+        ========================================= */
+
+        :root {
+            --navy: #071A33;
+            --navy-light: #0D274A;
+            --dark-blue: #123B70;
+            --blue: #1769E0;
+            --blue-light: #4B91F5;
+            --red: #E5484D;
+            --white: #FFFFFF;
+            --light: #F5F8FC;
+            --light-blue: #EAF2FF;
+            --gray: #64748B;
+            --dark: #172033;
+            --border: #E5EAF2;
+            --success: #16A36A;
+            --warning: #F59E0B;
+
+            --radius: 16px;
+            --shadow: 0 8px 30px rgba(7,26,51,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .classroom-header {
+            height: 72px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            border-bottom: 1px solid var(--border);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            color: var(--blue);
+        }
+
+        .header-divider {
+            height: 32px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .class-title h2 {
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .class-title p {
+            color: var(--gray);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: var(--success);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.35;
+                transform: scale(0.8);
+            }
+        }
+
+        .header-button {
+            height: 38px;
+            padding: 0 13px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: white;
+            color: var(--navy);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .header-button:hover {
+            background: var(--light-blue);
+            border-color: var(--blue-light);
+        }
+
+        /* =========================================
+           MAIN LAYOUT
+        ========================================= */
+
+        .classroom-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+
+            gap: 20px;
+
+            padding: 22px;
+
+            max-width: 1700px;
+            margin: auto;
+        }
+
+        .classroom-main {
+            min-width: 0;
+        }
+
+        /* =========================================
+           CLASS INFO
+        ========================================= */
+
+        .lesson-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            margin-bottom: 17px;
+        }
+
+        .lesson-heading h1 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: 23px;
+        }
+
+        .lesson-heading p {
+            color: var(--gray);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .lesson-tag {
+            padding: 8px 12px;
+            background: var(--light-blue);
+            color: var(--blue);
+
+            border-radius: 9px;
+
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* =========================================
+           VIDEO AREA
+        ========================================= */
+
+        .video-stage {
+            background: #07111F;
+
+            border-radius: 18px;
+
+            min-height: 390px;
+            aspect-ratio: 16 / 9;
+
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow: var(--shadow);
+        }
+
+        .video-background {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(circle at 50% 35%, rgba(75,145,245,0.22), transparent 40%),
+                linear-gradient(135deg, #0D274A, #07111F);
+        }
+
+        .teacher-placeholder {
+            position: relative;
+            z-index: 2;
+
+            text-align: center;
+            color: white;
+        }
+
+        .teacher-placeholder .teacher-avatar {
+            width: 115px;
+            height: 115px;
+
+            background: linear-gradient(135deg, var(--blue), var(--dark-blue));
+
+            border: 4px solid rgba(255,255,255,0.18);
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            margin: auto auto 15px;
+
+            font-size: 43px;
+            color: white;
+        }
+
+        .teacher-placeholder h3 {
+            font-size: 16px;
+        }
+
+        .teacher-placeholder p {
+            color: #B8C9DF;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .video-top-label {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+
+            display: flex;
+            gap: 8px;
+            align-items: center;
+
+            color: white;
+
+            background: rgba(0,0,0,0.35);
+
+            padding: 8px 11px;
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            z-index: 3;
+        }
+
+        .video-bottom {
+            position: absolute;
+            bottom: 17px;
+            left: 17px;
+            right: 17px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            z-index: 3;
+        }
+
+        .video-person-name {
+            color: white;
+            background: rgba(0,0,0,0.5);
+
+            padding: 9px 12px;
+            border-radius: 8px;
+
+            font-size: 11px;
+        }
+
+        .video-quality {
+            color: #D3E4FF;
+            font-size: 10px;
+        }
+
+        .camera-off {
+            display: none;
+
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(135deg, #0D274A, #07111F);
+
+            z-index: 4;
+
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            color: white;
+        }
+
+        .camera-off i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #8EA8C9;
+        }
+
+        .camera-off p {
+            font-size: 12px;
+        }
+
+        /* =========================================
+           VIDEO CONTROLS
+        ========================================= */
+
+        .control-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-wrap: wrap;
+            gap: 13px;
+
+            padding: 17px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            margin-top: 15px;
+        }
+
+        .control-button {
+            min-width: 49px;
+            height: 49px;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+
+            background: var(--light);
+
+            color: var(--navy);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+            gap: 4px;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+        .control-button span {
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .control-button:hover {
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .control-button.off {
+            background: #FFF0F0;
+            border-color: #FFD4D4;
+            color: var(--red);
+        }
+
+        .control-button.active {
+            background: var(--light-blue);
+            color: var(--blue);
+            border-color: var(--blue-light);
+        }
+
+        .control-button.end-call {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+
+            min-width: 65px;
+        }
+
+        .control-button.end-call:hover {
+            background: #C92E37;
+            color: white;
+        }
+
+        /* =========================================
+           CONTENT PANELS
+        ========================================= */
+
+        .main-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 16px;
+
+            margin-top: 20px;
+        }
+
+        .panel {
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 19px;
+
+            min-width: 0;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+
+            margin-bottom: 17px;
+        }
+
+        .panel-heading h3 {
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .panel-heading span {
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        /* =========================================
+           LESSON PROGRESS
+        ========================================= */
+
+        .lesson-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .lesson-number {
+            width: 32px;
+            height: 32px;
+
+            border-radius: 10px;
+
+            background: var(--light-blue);
+            color: var(--blue);
+
+            display: grid;
+            place-items: center;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+        .lesson-item.completed .lesson-number {
+            background: #E8F8F0;
+            color: var(--success);
+        }
+
+        .lesson-item.current .lesson-number {
+            background: var(--blue);
+            color: white;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-info h4 {
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        .lesson-info p {
+            font-size: 9px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .lesson-check {
+            color: var(--success);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           RESOURCES
+        ========================================= */
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            padding: 11px;
+
+            border: 1px solid var(--border);
+            border-radius: 11px;
+
+            transition: 0.2s;
+        }
+
+        .resource-item:hover {
+            border-color: var(--blue-light);
+            background: #FBFDFF;
+        }
+
+        .resource-icon {
+            width: 36px;
+            height: 36px;
+
+            background: var(--light-blue);
+            color: var(--blue);
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+
+        .resource-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .resource-info h4 {
+            color: var(--navy);
+            font-size: 10px;
+        }
+
+        .resource-info p {
+            color: var(--gray);
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .resource-download {
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           RIGHT SIDEBAR
+        ========================================= */
+
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+
+            min-width: 0;
+        }
+
+        /* =========================================
+           PARTICIPANTS
+        ========================================= */
+
+        .participant-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .participant {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .participant-avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: var(--light-blue);
+            color: var(--blue);
+
+            display: grid;
+            place-items: center;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+        .participant-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .participant-info h4 {
+            font-size: 10px;
+            color: var(--navy);
+        }
+
+        .participant-info p {
+            font-size: 9px;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+
+        .participant-mic {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .participant-mic.muted {
+            color: var(--red);
+        }
+
+        /* =========================================
+           CHAT
+        ========================================= */
+
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+            max-height: 460px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+
+            padding: 5px 2px 15px;
+
+            min-height: 240px;
+        }
+
+        .chat-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .chat-avatar {
+            width: 28px;
+            height: 28px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--light-blue);
+            color: var(--blue);
+
+            font-size: 9px;
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            max-width: 85%;
+        }
+
+        .chat-content strong {
+            color: var(--navy);
+            font-size: 9px;
+        }
+
+        .chat-bubble {
+            background: var(--light);
+            border-radius: 0 10px 10px 10px;
+
+            padding: 9px 11px;
+
+            color: var(--dark);
+            font-size: 10px;
+            line-height: 1.6;
+
+            margin-top: 5px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .chat-time {
+            color: #91A0B4;
+            font-size: 8px;
+            margin-top: 4px;
+        }
+
+        .chat-message.own {
+            flex-direction: row-reverse;
+        }
+
+        .chat-message.own .chat-content {
+            text-align: right;
+        }
+
+        .chat-message.own .chat-bubble {
+            background: var(--light-blue);
+            border-radius: 10px 0 10px 10px;
+            text-align: left;
+        }
+
+        .chat-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding-top: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-form input {
+            flex: 1;
+            min-width: 0;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            padding: 11px;
+
+            outline: none;
+
+            font-size: 10px;
+        }
+
+        .chat-form input:focus {
+            border-color: var(--blue);
+        }
+
+        .chat-send {
+            width: 38px;
+            height: 38px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--blue);
+            color: white;
+        }
+
+        /* =========================================
+           ASSIGNMENT
+        ========================================= */
+
+        .assignment-card {
+            background: #F8FAFF;
+            border: 1px solid #DFE9FC;
+
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .assignment-card h4 {
+            color: var(--navy);
+            font-size: 11px;
+        }
+
+        .assignment-card p {
+            color: var(--gray);
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 7px;
+        }
+
+        .assignment-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+
+            margin-top: 13px;
+
+            color: var(--gray);
+            font-size: 9px;
+        }
+
+        .assignment-meta strong {
+            color: var(--red);
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .classroom-footer {
+            text-align: center;
+
+            padding: 24px 10px;
+
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .classroom-footer strong {
+            color: var(--blue);
+        }
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+
+            background: var(--navy);
+            color: white;
+
+            padding: 13px 17px;
+            border-radius: 11px;
+
+            font-size: 11px;
+
+            opacity: 0;
+            transform: translateY(12px);
+
+            pointer-events: none;
+
+            transition: 0.25s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .classroom-layout {
+                grid-template-columns: minmax(0, 1fr) 290px;
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .main-panels {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .classroom-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .right-sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+            }
+
+            .chat-panel {
+                grid-row: span 2;
+            }
+
+            .video-stage {
+                min-height: 340px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .classroom-header {
+                height: 64px;
+                padding: 0 12px;
+            }
+
+            .brand img {
+                width: 33px;
+                height: 33px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .header-divider,
+            .class-title,
+            .header-right .header-button {
+                display: none;
+            }
+
+            .classroom-layout {
+                padding: 13px;
+            }
+
+            .lesson-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .lesson-heading h1 {
+                font-size: 21px;
+            }
+
+            .video-stage {
+                aspect-ratio: 4 / 3;
+                min-height: 270px;
+            }
+
+            .teacher-placeholder .teacher-avatar {
+                width: 85px;
+                height: 85px;
+                font-size: 32px;
+            }
+
+            .control-bar {
+                gap: 8px;
+                padding: 12px 7px;
+            }
+
+            .control-button {
+                min-width: 43px;
+                height: 45px;
+                font-size: 13px;
+            }
+
+            .control-button span {
+                font-size: 7px;
+            }
+
+            .right-sidebar {
+                display: flex;
+            }
+
+            .chat-panel {
+                min-height: 390px;
+            }
+
+        }
+
+        /* =========================================
+           RTL
+        ========================================= */
+
+        html[dir="rtl"] body {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        html[dir="rtl"] .video-top-label {
+            left: auto;
+            right: 18px;
+        }
+
+        html[dir="rtl"] .video-bottom {
+            left: 17px;
+            right: 17px;
+        }
+
+        html[dir="rtl"] .chat-message.own {
+            flex-direction: row;
+        }
+
+        html[dir="rtl"] .chat-message.own .chat-content {
+            text-align: left;
+        }
+
+        html[dir="rtl"] .chat-message.own .chat-bubble {
+            border-radius: 0 10px 10px 10px;
+        }
+
+        html[dir="rtl"] .chat-message:not(.own) {
+            flex-direction: row-reverse;
+        }
+
+        html[dir="rtl"] .chat-message:not(.own) .chat-bubble {
+            border-radius: 10px 0 10px 10px;
+        }
+
+        html[dir="rtl"] .toast {
+            right: auto;
+            left: 25px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header class="classroom-header">
+
+        <div class="header-left">
+
+            <a href="../index.html" class="brand">
+
+                <img src="../assets/fluent_flow_original_blue (1).png" alt="FLUENT Flow">
+
+                <div class="brand-name">
+                     <span></span>
+                </div>
+
+            </a>
+
+            <div class="header-divider"></div>
+
+            <div class="class-title">
+
+                <h2>General English · B1 Intermediate</h2>
+
+                <p>Unit 04 · Everyday Communication</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div class="live-status">
+
+                <span class="live-dot"></span>
+
+                LIVE SESSION
+
+            </div>
+
+            
+
+            <button class="header-button" id="leaveHeader">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Leave Class
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         CLASSROOM
+    ========================================= -->
+
+    <main class="classroom-layout">
+
+
+        <!-- MAIN SECTION -->
+
+        <section class="classroom-main">
+
+
+            <!-- LESSON HEADING -->
+
+            <div class="lesson-heading">
+
+                <div>
+
+                    <h1>Everyday Communication</h1>
+
+                    <p>
+                        Improve your speaking skills and communicate
+                        confidently in everyday situations.
+                    </p>
+
+                </div>
+
+                <div class="lesson-tag">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    B1 INTERMEDIATE
+                </div>
+
+            </div>
+
+
+
+            <!-- VIDEO STAGE -->
+
+            <div class="video-stage" id="videoStage">
+
+                <div class="video-background"></div>
+
+
+                <div class="video-top-label">
+
+                    <span class="live-dot"></span>
+
+                    Live Classroom
+
+                </div>
+
+
+                <div class="teacher-placeholder">
+
+                    <div class="teacher-avatar">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                    </div>
+
+                    <h3>Sarah Johnson</h3>
+
+                    <p>English Language Instructor</p>
+
+                </div>
+
+
+                <div class="camera-off" id="cameraOff">
+
+                    <i class="fa-solid fa-video-slash"></i>
+
+                    <p>Your camera is turned off</p>
+
+                </div>
+
+
+                <div class="video-bottom">
+
+                    <div class="video-person-name">
+                        <i class="fa-solid fa-user"></i>
+                        Sarah Johnson · Teacher
+                    </div>
+
+                    <div class="video-quality">
+                        HD · Classroom Preview
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONTROL BAR -->
+
+            <div class="control-bar">
+
+
+                <button class="control-button" id="micButton">
+
+                    <i class="fa-solid fa-microphone"></i>
+
+                    <span>Mic</span>
+
+                </button>
+
+
+                <button class="control-button" id="cameraButton">
+
+                    <i class="fa-solid fa-video"></i>
+
+                    <span>Camera</span>
+
+                </button>
+
+
+                <button class="control-button" id="shareButton">
+
+                    <i class="fa-solid fa-display"></i>
+
+                    <span>Share</span>
+
+                </button>
+
+
+                <button class="control-button" id="handButton">
+
+                    <i class="fa-solid fa-hand"></i>
+
+                    <span>Raise Hand</span>
+
+                </button>
+
+
+                <button class="control-button" id="chatButton">
+
+                    <i class="fa-solid fa-comment"></i>
+
+                    <span>Chat</span>
+
+                </button>
+
+
+                <button class="control-button end-call" id="endButton">
+
+                    <i class="fa-solid fa-phone-slash"></i>
+
+                    <span>Leave</span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- LESSON AND RESOURCES -->
+
+            <div class="main-panels">
+
+
+                <!-- LESSON PLAN -->
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>
+                            <i class="fa-solid fa-list-check"></i>
+                            Lesson Plan
+                        </h3>
+
+                        <span>4 Steps</span>
+
+                    </div>
+
+
+                    <div class="lesson-progress">
+
+
+                        <div class="lesson-item completed">
+
+                            <div class="lesson-number">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="lesson-info">
+
+                                <h4>Warm-up Conversation</h4>
+
+                                <p>Introduction and speaking practice · 10 min</p>
+
+                            </div>
+
+                            <i class="fa-solid fa-circle-check lesson-check"></i>
+
+                        </div>
+
+
+
+                        <div class="lesson-item current">
+
+                            <div class="lesson-number">
+                                02
+                            </div>
+
+                            <div class="lesson-info">
+
+                                <h4>Everyday Vocabulary</h4>
+
+                                <p>Useful words and expressions · 20 min</p>
+
+                            </div>
+
+                            <span class="status status-active">Current</span>
+
+                        </div>
+
+
+
+                        <div class="lesson-item">
+
+                            <div class="lesson-number">
+                                03
+                            </div>
+
+                            <div class="lesson-info">
+
+                                <h4>Speaking Practice</h4>
+
+                                <p>Interactive conversation · 20 min</p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="lesson-item">
+
+                            <div class="lesson-number">
+                                04
+                            </div>
+
+                            <div class="lesson-info">
+
+                                <h4>Review and Homework</h4>
+
+                                <p>Summary and assignments · 10 min</p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- RESOURCES -->
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>
+                            <i class="fa-solid fa-folder-open"></i>
+                            Learning Resources
+                        </h3>
+
+                        <span>Materials</span>
+
+                    </div>
+
+
+                    <div class="resource-list">
+
+
+                        <div class="resource-item">
+
+                            <div class="resource-icon">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h4>Vocabulary Worksheet</h4>
+
+                                <p>PDF · Learning material</p>
+
+                            </div>
+
+                            <button class="resource-download" data-resource="Vocabulary Worksheet" aria-label="Open vocabulary worksheet">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+
+                        </div>
+
+
+
+                        <div class="resource-item">
+
+                            <div class="resource-icon">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h4>Conversation Guide</h4>
+
+                                <p>Document · Speaking practice</p>
+
+                            </div>
+
+                            <button class="resource-download" data-resource="Conversation Guide" aria-label="Open conversation guide">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+
+                        </div>
+
+
+
+                        <div class="resource-item">
+
+                            <div class="resource-icon">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+
+                            <div class="resource-info">
+
+                                <h4>Listening Practice</h4>
+
+                                <p>Audio · Listening skills</p>
+
+                            </div>
+
+                            <button class="resource-download" data-resource="Listening Practice" aria-label="Open listening practice">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- RIGHT SIDEBAR -->
+
+        <aside class="right-sidebar">
+
+
+            <!-- PARTICIPANTS -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-users"></i>
+                        Participants
+                    </h3>
+
+                    <span>5 People</span>
+
+                </div>
+
+
+                <div class="participant-list">
+
+
+                    <div class="participant">
+
+                        <div class="participant-avatar" style="background:#1769E0;color:white">
+                            SJ
+                        </div>
+
+                        <div class="participant-info">
+
+                            <h4>Sarah Johnson</h4>
+
+                            <p>Teacher · Host</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone participant-mic"></i>
+
+                    </div>
+
+
+
+                    <div class="participant">
+
+                        <div class="participant-avatar">
+                            AM
+                        </div>
+
+                        <div class="participant-info">
+
+                            <h4>Ahmad Mohammadi</h4>
+
+                            <p>Student</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone-slash participant-mic muted"></i>
+
+                    </div>
+
+
+
+                    <div class="participant">
+
+                        <div class="participant-avatar" style="background:#EAF8F0;color:#16A36A">
+                            SZ
+                        </div>
+
+                        <div class="participant-info">
+
+                            <h4>Sara Zahiri</h4>
+
+                            <p>Student</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone participant-mic"></i>
+
+                    </div>
+
+
+
+                    <div class="participant">
+
+                        <div class="participant-avatar" style="background:#FFF0F0;color:#E5484D">
+                            MK
+                        </div>
+
+                        <div class="participant-info">
+
+                            <h4>Mohammad Karimi</h4>
+
+                            <p>Student</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone-slash participant-mic muted"></i>
+
+                    </div>
+
+
+
+                    <div class="participant">
+
+                        <div class="participant-avatar" style="background:#F2ECFF;color:#7C5CE7">
+                            FN
+                        </div>
+
+                        <div class="participant-info">
+
+                            <h4>Fatima Noori</h4>
+
+                            <p>Student</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone-slash participant-mic muted"></i>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CHAT -->
+
+            <section class="panel chat-panel" id="chatPanel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-comments"></i>
+                        Classroom Chat
+                    </h3>
+
+                    <span>Live chat demo</span>
+
+                </div>
+
+
+                <div class="chat-messages" id="chatMessages">
+
+
+                    <div class="chat-message">
+
+                        <div class="chat-avatar">SJ</div>
+
+                        <div class="chat-content">
+
+                            <strong>Sarah Johnson</strong>
+
+                            <div class="chat-bubble">
+                                Welcome everyone! Let's begin today's lesson.
+                            </div>
+
+                            <div class="chat-time">10:00 AM</div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="chat-message">
+
+                        <div class="chat-avatar">AM</div>
+
+                        <div class="chat-content">
+
+                            <strong>Ahmad Mohammadi</strong>
+
+                            <div class="chat-bubble">
+                                Good morning, teacher!
+                            </div>
+
+                            <div class="chat-time">10:02 AM</div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="chat-message">
+
+                        <div class="chat-avatar">SZ</div>
+
+                        <div class="chat-content">
+
+                            <strong>Sara Zahiri</strong>
+
+                            <div class="chat-bubble">
+                                I'm ready for today's lesson.
+                            </div>
+
+                            <div class="chat-time">10:03 AM</div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <form class="chat-form" id="chatForm">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Write a message..."
+                        autocomplete="off"
+                        maxlength="500"
+                        aria-label="Chat message"
+                        required
+                    >
+
+                    <button type="submit" class="chat-send" aria-label="Send message">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- ASSIGNMENT -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        Homework
+                    </h3>
+
+                    <span>Current Task</span>
+
+                </div>
+
+
+                <div class="assignment-card">
+
+                    <h4>Daily Conversation Writing</h4>
+
+                    <p>
+                        Write a short conversation between two people
+                        discussing their daily routines. Use at least
+                        ten new vocabulary words.
+                    </p>
+
+                    <div class="assignment-meta">
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            Due: Friday
+                        </span>
+
+                        <strong>20 Points</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </aside>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="classroom-footer">
+
+        © 2026 <strong>FLUENT Flow</strong> · Online Learning Environment
+
+    </footer>
+
+
+
+    <!-- TOAST -->
+
+    <div class="toast" id="toast"></div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        const toast = document.getElementById("toast");
+
+        let toastTimer;
+
+        function showToast(message) {
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function() {
+
+                toast.classList.remove("show");
+
+            }, 2800);
+
+        }
+
+
+        /* =========================================
+           MICROPHONE CONTROL
+        ========================================= */
+
+        const micButton = document.getElementById("micButton");
+
+        let micEnabled = true;
+
+        micButton.addEventListener("click", function() {
+
+            micEnabled = !micEnabled;
+
+            micButton.classList.toggle("off", !micEnabled);
+
+            micButton.querySelector("i").className =
+                micEnabled
+                    ? "fa-solid fa-microphone"
+                    : "fa-solid fa-microphone-slash";
+
+            micButton.querySelector("span").textContent =
+                micEnabled ? "Mic" : "Muted";
+
+            showToast(
+                micEnabled
+                    ? "Microphone control preview: On"
+                    : "Microphone control preview: Off"
+            );
+
+        });
+
+
+        /* =========================================
+           CAMERA CONTROL
+        ========================================= */
+
+        const cameraButton = document.getElementById("cameraButton");
+        const cameraOff = document.getElementById("cameraOff");
+
+        let cameraEnabled = true;
+
+        cameraButton.addEventListener("click", function() {
+
+            cameraEnabled = !cameraEnabled;
+
+            cameraButton.classList.toggle("off", !cameraEnabled);
+
+            cameraButton.querySelector("i").className =
+                cameraEnabled
+                    ? "fa-solid fa-video"
+                    : "fa-solid fa-video-slash";
+
+            cameraButton.querySelector("span").textContent =
+                cameraEnabled ? "Camera" : "Camera Off";
+
+            cameraOff.style.display =
+                cameraEnabled ? "none" : "flex";
+
+            showToast(
+                cameraEnabled
+                    ? "Camera preview enabled."
+                    : "Camera preview disabled."
+            );
+
+        });
+
+
+        /* =========================================
+           SHARE SCREEN
+        ========================================= */
+
+        document.getElementById("shareButton").addEventListener("click", function() {
+
+            showToast("Screen sharing requires a video meeting integration.");
+
+        });
+
+
+        /* =========================================
+           RAISE HAND
+        ========================================= */
+
+        const handButton = document.getElementById("handButton");
+
+        let handRaised = false;
+
+        handButton.addEventListener("click", function() {
+
+            handRaised = !handRaised;
+
+            handButton.classList.toggle("active", handRaised);
+
+            handButton.querySelector("span").textContent =
+                handRaised ? "Hand Raised" : "Raise Hand";
+
+            showToast(
+                handRaised
+                    ? "Your hand is raised (preview)."
+                    : "Your hand is lowered (preview)."
+            );
+
+        });
+
+
+        /* =========================================
+           CHAT SCROLL
+        ========================================= */
+
+        const chatMessages = document.getElementById("chatMessages");
+
+        function scrollChatToBottom() {
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        }
+
+
+        /* =========================================
+           CHAT FORM
+        ========================================= */
+
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+
+        chatForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const message = chatInput.value.trim();
+
+            if (!message) {
+                return;
+            }
+
+            const messageElement = document.createElement("div");
+
+            messageElement.className = "chat-message own";
+
+
+            const avatar = document.createElement("div");
+
+            avatar.className = "chat-avatar";
+            avatar.textContent = "ME";
+
+
+            const content = document.createElement("div");
+
+            content.className = "chat-content";
+
+
+            const name = document.createElement("strong");
+
+            name.textContent = "You";
+
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "chat-bubble";
+            bubble.textContent = message;
+
+
+            const time = document.createElement("div");
+
+            time.className = "chat-time";
+
+            time.textContent = new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+
+            content.appendChild(name);
+            content.appendChild(bubble);
+            content.appendChild(time);
+
+            messageElement.appendChild(avatar);
+            messageElement.appendChild(content);
+
+            chatMessages.appendChild(messageElement);
+
+            chatInput.value = "";
+
+            scrollChatToBottom();
+
+        });
+
+
+        /* =========================================
+           CHAT BUTTON
+        ========================================= */
+
+        document.getElementById("chatButton").addEventListener("click", function() {
+
+            document.getElementById("chatPanel").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            chatInput.focus();
+
+        });
+
+
+        /* =========================================
+           RESOURCES
+        ========================================= */
+
+        document.querySelectorAll("[data-resource]").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const resource = this.dataset.resource;
+
+                showToast(resource + " is a sample resource. Upload a real file to enable downloads.");
+
+            });
+
+        });
+
+
+        /* =========================================
+           LEAVE CLASS
+        ========================================= */
+
+        function leaveClass() {
+
+            const confirmed = confirm(
+                "Are you sure you want to leave this classroom?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            window.location.href = "student-dashboard.html";
+
+        }
+
+        document.getElementById("leaveHeader").addEventListener("click", leaveClass);
+
+        document.getElementById("endButton").addEventListener("click", leaveClass);
+
+
+        /* =========================================
+           LANGUAGE PREVIEW
+        ========================================= */
+
+        document.getElementById("languageButton").addEventListener("click", function() {
+
+            showToast("Full English, Dari and Pashto translation will be connected later.");
+
+        });
+
+
+        /* =========================================
+           INITIALIZATION
+        ========================================= */
+
+        scrollChatToBottom();
+
+    </script>
+
+</body>
+
+</html>

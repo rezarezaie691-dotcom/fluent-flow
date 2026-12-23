@@ -1,0 +1,2731 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           FLUENT FLOW | TEACHER DASHBOARD
+        ========================================= */
+
+        :root {
+            --navy: #071A33;
+            --navy-light: #0D274A;
+            --dark-blue: #123B70;
+            --blue: #1769E0;
+            --blue-light: #4B91F5;
+            --red: #E5484D;
+            --white: #FFFFFF;
+            --light: #F5F8FC;
+            --light-blue: #EAF2FF;
+            --gray: #64748B;
+            --dark: #172033;
+            --border: #E5EAF2;
+            --success: #16A36A;
+            --warning: #F59E0B;
+
+            --sidebar-width: 260px;
+
+            --shadow:
+                0 8px 30px rgba(7, 26, 51, 0.06);
+
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: var(--sidebar-width);
+            height: 100vh;
+
+            background: var(--navy);
+
+            padding: 26px 18px;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+
+            overflow-y: auto;
+
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 10px 30px;
+
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo img {
+            width: 150px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--blue-light);
+        }
+
+        .sidebar-label {
+            color: #8294AE;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            padding: 25px 12px 12px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            color: #A9B7CB;
+
+            border-radius: 11px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.25s ease;
+        }
+
+        .sidebar-menu a i {
+            width: 19px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            color: white;
+            background: rgba(75,145,245,0.17);
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid var(--blue-light);
+        }
+
+        .sidebar-menu a.logout {
+            color: #FF8585;
+        }
+
+        .sidebar-menu a.logout:hover {
+            background: rgba(229,72,77,0.13);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .teacher-mini-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            padding: 14px 10px;
+
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .teacher-avatar {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--blue);
+            color: white;
+
+            font-weight: 800;
+        }
+
+        .teacher-mini-profile h4 {
+            color: white;
+            font-size: 12px;
+        }
+
+        .teacher-mini-profile p {
+            color: #8DA0BB;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px 34px;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            margin-bottom: 32px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: white;
+            color: var(--navy);
+
+            box-shadow: var(--shadow);
+        }
+
+        .page-heading h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .page-heading p {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .top-icon {
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+
+            background: white;
+            color: var(--navy);
+
+            position: relative;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 9px;
+            right: 10px;
+
+            width: 7px;
+            height: 7px;
+
+            background: var(--red);
+            border-radius: 50%;
+        }
+
+        .top-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding-left: 13px;
+            border-left: 1px solid var(--border);
+        }
+
+        .top-profile .teacher-avatar {
+            width: 40px;
+            height: 40px;
+        }
+
+        .top-profile h4 {
+            font-size: 12px;
+            color: var(--navy);
+        }
+
+        .top-profile p {
+            font-size: 10px;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+
+        /* =========================================
+           WELCOME SECTION
+        ========================================= */
+
+        .welcome-section {
+            background:
+                linear-gradient(115deg, #071A33, #123B70);
+
+            border-radius: 22px;
+
+            padding: 31px 34px;
+
+            color: white;
+
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+
+            margin-bottom: 28px;
+        }
+
+        .welcome-section::before {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            right: 15%;
+            top: -150px;
+
+            border-radius: 50%;
+
+            background: rgba(75,145,245,0.12);
+        }
+
+        .welcome-section::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -40px;
+            bottom: -100px;
+
+            border-radius: 50%;
+
+            background: rgba(229,72,77,0.15);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-content .welcome-label {
+            color: #9FC4FF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .welcome-content h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(23px, 3vw, 33px);
+            margin: 11px 0;
+        }
+
+        .welcome-content p {
+            color: #C3D1E5;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+
+            padding: 11px 17px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--navy);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+        }
+
+        .welcome-decoration {
+            position: relative;
+            z-index: 2;
+
+            width: 120px;
+            height: 120px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+
+            color: #8EBBFF;
+            font-size: 48px;
+        }
+
+        /* =========================================
+           SECTION HEADER
+        ========================================= */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            margin-bottom: 17px;
+        }
+
+        .section-heading h3 {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .view-all {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 19px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 12px;
+
+            display: grid;
+            place-items: center;
+
+            font-size: 15px;
+        }
+
+        .icon-blue {
+            background: #EAF2FF;
+            color: var(--blue);
+        }
+
+        .icon-red {
+            background: #FFF0F0;
+            color: var(--red);
+        }
+
+        .icon-green {
+            background: #E8F8F0;
+            color: var(--success);
+        }
+
+        .icon-yellow {
+            background: #FFF7E7;
+            color: var(--warning);
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-top: 17px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .stat-note {
+            color: var(--success);
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        /* =========================================
+           GENERAL GRID
+        ========================================= */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+
+            margin-bottom: 28px;
+        }
+
+        .panel {
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            padding: 21px;
+
+            box-shadow: var(--shadow);
+
+            min-width: 0;
+        }
+
+        /* =========================================
+           CLASS CARDS
+        ========================================= */
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .class-card {
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            padding: 16px;
+
+            transition: 0.25s ease;
+        }
+
+        .class-card:hover {
+            border-color: var(--blue-light);
+            transform: translateY(-3px);
+        }
+
+        .class-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .class-icon {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 12px;
+
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .status {
+            font-size: 9px;
+            font-weight: 800;
+
+            padding: 6px 9px;
+            border-radius: 20px;
+        }
+
+        .status-active {
+            color: var(--success);
+            background: #E8F8F0;
+        }
+
+        .status-upcoming {
+            color: var(--warning);
+            background: #FFF7E7;
+        }
+
+        .class-card h4 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .class-card > p {
+            color: var(--gray);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .class-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-top: 14px;
+            margin-top: 14px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .class-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .class-info i {
+            color: var(--blue);
+        }
+
+        /* =========================================
+           SCHEDULE
+        ========================================= */
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 13px;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            min-width: 65px;
+        }
+
+        .schedule-time strong {
+            display: block;
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        .schedule-time span {
+            color: var(--gray);
+            font-size: 9px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .schedule-line {
+            width: 3px;
+            border-radius: 5px;
+            background: var(--blue);
+        }
+
+        .schedule-item:nth-child(2) .schedule-line {
+            background: var(--red);
+        }
+
+        .schedule-item:nth-child(3) .schedule-line {
+            background: var(--success);
+        }
+
+        .schedule-details h4 {
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        .schedule-details p {
+            font-size: 9px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* =========================================
+           STUDENTS TABLE
+        ========================================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th {
+            text-align: left;
+
+            color: var(--gray);
+            font-size: 10px;
+            font-weight: 700;
+
+            padding: 13px 10px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 10px;
+
+            border-bottom: 1px solid var(--border);
+
+            font-size: 11px;
+            color: var(--dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-avatar {
+            width: 34px;
+            height: 34px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            color: white;
+            background: var(--dark-blue);
+
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .student-cell strong {
+            display: block;
+            font-size: 10px;
+        }
+
+        .student-cell span {
+            display: block;
+            color: var(--gray);
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        .grade {
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        /* =========================================
+           ASSIGNMENTS
+        ========================================= */
+
+        .assignment-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .assignment-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            padding: 14px 0;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .assignment-item:last-child {
+            border-bottom: none;
+        }
+
+        .assignment-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .assignment-icon {
+            width: 37px;
+            height: 37px;
+
+            border-radius: 11px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--light-blue);
+            color: var(--blue);
+        }
+
+        .assignment-left h4 {
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        .assignment-left p {
+            color: var(--gray);
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .submission-count {
+            background: #FFF7E7;
+            color: #B77908;
+
+            padding: 7px 10px;
+
+            border-radius: 8px;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        /* =========================================
+           ATTENDANCE
+        ========================================= */
+
+        .attendance-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            margin-top: 10px;
+        }
+
+        .attendance-number strong {
+            display: block;
+            font-size: 32px;
+            color: var(--navy);
+        }
+
+        .attendance-number span {
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        .attendance-progress {
+            width: 110px;
+            height: 110px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                conic-gradient(
+                    var(--success) 0% 94%,
+                    #E8EDF3 94% 100%
+                );
+
+            position: relative;
+        }
+
+        .attendance-progress::before {
+            content: "";
+
+            position: absolute;
+
+            width: 83px;
+            height: 83px;
+
+            background: white;
+            border-radius: 50%;
+        }
+
+        .attendance-progress span {
+            position: relative;
+            z-index: 2;
+
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .attendance-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+
+            margin-top: 18px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        .legend-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* =========================================
+           QUICK ACTIONS
+        ========================================= */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+
+            margin-bottom: 28px;
+        }
+
+        .quick-action {
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            padding: 18px 12px;
+
+            text-align: center;
+
+            transition: 0.25s ease;
+        }
+
+        .quick-action:hover {
+            border-color: var(--blue-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .quick-action i {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            margin: auto;
+
+            border-radius: 12px;
+
+            color: var(--blue);
+            background: var(--light-blue);
+
+            font-size: 15px;
+        }
+
+        .quick-action h4 {
+            color: var(--navy);
+            font-size: 10px;
+            margin-top: 11px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .dashboard-footer {
+            padding: 20px 0 5px;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .dashboard-footer strong {
+            color: var(--blue);
+        }
+
+        /* =========================================
+           OVERLAY
+        ========================================= */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(7,26,51,0.5);
+
+            z-index: 999;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            background: var(--navy);
+            color: white;
+
+            padding: 14px 18px;
+
+            border-radius: 12px;
+
+            font-size: 12px;
+
+            box-shadow: var(--shadow);
+
+            opacity: 0;
+            transform: translateY(15px);
+
+            pointer-events: none;
+
+            transition: 0.3s ease;
+
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1200px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .main-content {
+                padding: 18px 14px;
+            }
+
+            .topbar {
+                margin-bottom: 22px;
+            }
+
+            .page-heading h2 {
+                font-size: 16px;
+            }
+
+            .page-heading p {
+                font-size: 10px;
+            }
+
+            .top-profile > div:last-child {
+                display: none;
+            }
+
+            .welcome-section {
+                padding: 24px 20px;
+            }
+
+            .welcome-decoration {
+                display: none;
+            }
+
+            .welcome-content h1 {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .dashboard-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+        }
+
+        /* =========================================
+           RTL SUPPORT
+        ========================================= */
+
+        html[dir="rtl"] body {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        html[dir="rtl"] .sidebar {
+            left: auto;
+            right: 0;
+        }
+
+        html[dir="rtl"] .main-content {
+            margin-left: 0;
+            margin-right: var(--sidebar-width);
+        }
+
+        html[dir="rtl"] .sidebar-menu a.active {
+            border-left: none;
+            border-right: 3px solid var(--blue-light);
+        }
+
+        html[dir="rtl"] .top-profile {
+            padding-left: 0;
+            padding-right: 13px;
+            border-left: none;
+            border-right: 1px solid var(--border);
+        }
+
+        html[dir="rtl"] th {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 900px) {
+
+            html[dir="rtl"] .sidebar {
+                transform: translateX(100%);
+            }
+
+            html[dir="rtl"] .sidebar.open {
+                transform: translateX(0);
+            }
+
+            html[dir="rtl"] .main-content {
+                margin-right: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="../assets/fluent_flow_white_fluent.png" alt="FLUENT Flow Logo">
+
+            <div class="logo-text">
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-label">TEACHER MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#overview" class="active">
+                <i class="fa-solid fa-house"></i>
+                Overview
+            </a>
+
+            <a href="#classes">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                My Classes
+            </a>
+
+            <a href="#students">
+                <i class="fa-solid fa-users"></i>
+                Students
+            </a>
+
+            <a href="#attendance">
+                <i class="fa-solid fa-calendar-check"></i>
+                Attendance
+            </a>
+
+            <a href="#assignments">
+                <i class="fa-solid fa-file-lines"></i>
+                Assignments
+            </a>
+
+            <a href="#gradebook">
+                <i class="fa-solid fa-chart-column"></i>
+                Gradebook
+            </a>
+
+            <a href="#schedule">
+                <i class="fa-solid fa-calendar-days"></i>
+                Schedule
+            </a>
+
+            <a href="#resources">
+                <i class="fa-solid fa-folder-open"></i>
+                Resources
+            </a>
+
+            <a href="#messages">
+                <i class="fa-solid fa-envelope"></i>
+                Messages
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#profile">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="#settings">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="login.html" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="teacher-mini-profile">
+
+                <div class="teacher-avatar" id="sidebarInitials">
+                    T
+                </div>
+
+                <div>
+                    <h4 id="sidebarTeacherName">Teacher Name</h4>
+                    <p>Teacher Account</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main class="main-content" id="overview">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+
+                    <h2>Teacher Dashboard</h2>
+
+                    <p>Manage your classes and students.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="top-icon" id="notificationButton" aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="top-profile">
+
+                    <div class="teacher-avatar" id="topInitials">
+                        T
+                    </div>
+
+                    <div>
+
+                        <h4 id="topTeacherName">Teacher Name</h4>
+
+                        <p>English Instructor</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    TEACHER CONTROL CENTER
+                </span>
+
+                <h1>
+                    Welcome back, <span id="welcomeTeacherName">Teacher</span>!
+                </h1>
+
+                <p>
+                    Your classroom makes a difference.
+                    Continue inspiring students, tracking their progress,
+                    and building confident English speakers.
+                </p>
+
+
+                <div class="welcome-actions">
+
+                    <a href="#classes" class="btn btn-primary">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        My Classes
+                    </a>
+
+                    <a href="#assignments" class="btn btn-white">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        Review Assignments
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="welcome-decoration">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+        </section>
+
+
+
+        <!-- STATS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon icon-blue">
+                        <i class="fa-solid fa-chalkboard"></i>
+                    </div>
+
+                </div>
+
+                <h2 class="stat-number">06</h2>
+
+                <p class="stat-label">Active Classes</p>
+
+                <p class="stat-note">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    Currently teaching
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon icon-green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                </div>
+
+                <h2 class="stat-number">124</h2>
+
+                <p class="stat-label">Total Students</p>
+
+                <p class="stat-note">
+                    <i class="fa-solid fa-user-group"></i>
+                    Across all classes
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon icon-red">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                    </div>
+
+                </div>
+
+                <h2 class="stat-number">18</h2>
+
+                <p class="stat-label">Pending Submissions</p>
+
+                <p class="stat-note" style="color:var(--warning)">
+                    <i class="fa-solid fa-clock"></i>
+                    Need your review
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon icon-yellow">
+                        <i class="fa-solid fa-calendar-week"></i>
+                    </div>
+
+                </div>
+
+                <h2 class="stat-number">12</h2>
+
+                <p class="stat-label">Classes This Week</p>
+
+                <p class="stat-note">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Weekly schedule
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CLASSES AND SCHEDULE -->
+
+        <div class="content-grid">
+
+
+            <!-- MY CLASSES -->
+
+            <section class="panel" id="classes">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>My Classes</h3>
+                        <p>Overview of your active learning groups.</p>
+                    </div>
+
+                    <a href="#classes" class="view-all">
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="classes-grid">
+
+
+                    <article class="class-card">
+
+                        <div class="class-card-top">
+
+                            <div class="class-icon">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+
+                            <span class="status status-active">
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+                        <h4>General English A2</h4>
+
+                        <p>Elementary English Program</p>
+
+                        <div class="class-info">
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                24 Students
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                10:00 AM
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="class-card">
+
+                        <div class="class-card-top">
+
+                            <div class="class-icon">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+
+                            <span class="status status-active">
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+                        <h4>Speaking Skills B1</h4>
+
+                        <p>Intermediate Speaking Program</p>
+
+                        <div class="class-info">
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                18 Students
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                11:30 AM
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="class-card">
+
+                        <div class="class-card-top">
+
+                            <div class="class-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+
+                            <span class="status status-active">
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+                        <h4>IELTS Preparation</h4>
+
+                        <p>Academic English Program</p>
+
+                        <div class="class-info">
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                20 Students
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                02:00 PM
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="class-card">
+
+                        <div class="class-card-top">
+
+                            <div class="class-icon">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+
+                            <span class="status status-upcoming">
+                                UPCOMING
+                            </span>
+
+                        </div>
+
+                        <h4>Business English</h4>
+
+                        <p>Professional Communication</p>
+
+                        <div class="class-info">
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                16 Students
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                04:00 PM
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SCHEDULE -->
+
+            <section class="panel" id="schedule">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Today's Schedule</h3>
+                        <p>Your upcoming teaching sessions.</p>
+                    </div>
+
+                    <a href="#schedule" class="view-all">
+                        Full Schedule
+                    </a>
+
+                </div>
+
+
+                <div class="schedule-list">
+
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-time">
+
+                            <strong>10:00 AM</strong>
+                            <span>11:00 AM</span>
+
+                        </div>
+
+                        <div class="schedule-line"></div>
+
+                        <div class="schedule-details">
+
+                            <h4>General English A2</h4>
+                            <p>
+                                <i class="fa-solid fa-users"></i>
+                                24 Students · Online Class
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-time">
+
+                            <strong>11:30 AM</strong>
+                            <span>12:30 PM</span>
+
+                        </div>
+
+                        <div class="schedule-line"></div>
+
+                        <div class="schedule-details">
+
+                            <h4>Speaking Skills B1</h4>
+                            <p>
+                                <i class="fa-solid fa-users"></i>
+                                18 Students · Online Class
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="schedule-item">
+
+                        <div class="schedule-time">
+
+                            <strong>02:00 PM</strong>
+                            <span>03:30 PM</span>
+
+                        </div>
+
+                        <div class="schedule-line"></div>
+
+                        <div class="schedule-details">
+
+                            <h4>IELTS Preparation</h4>
+                            <p>
+                                <i class="fa-solid fa-users"></i>
+                                20 Students · Online Class
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- STUDENTS AND ASSIGNMENTS -->
+
+        <div class="content-grid">
+
+
+            <!-- STUDENTS -->
+
+            <section class="panel" id="students">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Recent Students</h3>
+                        <p>Some of your enrolled learners.</p>
+                    </div>
+
+                    <a href="#students" class="view-all">
+                        View Students
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>CLASS</th>
+                                <th>PROGRESS</th>
+                                <th>GRADE</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar">AM</div>
+
+                                        <div>
+                                            <strong>Ahmad Mohammadi</strong>
+                                            <span>Student ID: FF1024</span>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>General A2</td>
+
+                                <td>82%</td>
+
+                                <td class="grade">A</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar" style="background:#E5484D">
+                                            SZ
+                                        </div>
+
+                                        <div>
+                                            <strong>Sara Zahiri</strong>
+                                            <span>Student ID: FF1031</span>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Speaking B1</td>
+
+                                <td>76%</td>
+
+                                <td class="grade">B+</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar" style="background:#16A36A">
+                                            MK
+                                        </div>
+
+                                        <div>
+                                            <strong>Mohammad Karimi</strong>
+                                            <span>Student ID: FF1045</span>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>IELTS Prep</td>
+
+                                <td>91%</td>
+
+                                <td class="grade">A+</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar" style="background:#7C5CE7">
+                                            FN
+                                        </div>
+
+                                        <div>
+                                            <strong>Fatima Noori</strong>
+                                            <span>Student ID: FF1052</span>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>General A2</td>
+
+                                <td>68%</td>
+
+                                <td class="grade">B</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ASSIGNMENTS -->
+
+            <section class="panel" id="assignments">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Pending Assignments</h3>
+                        <p>Submissions waiting for review.</p>
+                    </div>
+
+                    <a href="#assignments" class="view-all">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="assignment-list">
+
+
+                    <div class="assignment-item">
+
+                        <div class="assignment-left">
+
+                            <div class="assignment-icon">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+
+                            <div>
+
+                                <h4>Essay Writing Task</h4>
+                                <p>General English A2 · 8 submissions</p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="submission-count">
+                            8 NEW
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="assignment-item">
+
+                        <div class="assignment-left">
+
+                            <div class="assignment-icon">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+
+                            <div>
+
+                                <h4>Speaking Practice</h4>
+                                <p>Speaking B1 · 6 submissions</p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="submission-count">
+                            6 NEW
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="assignment-item">
+
+                        <div class="assignment-left">
+
+                            <div class="assignment-icon">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+
+                            <div>
+
+                                <h4>Reading Assessment</h4>
+                                <p>IELTS Preparation · 4 submissions</p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="submission-count">
+                            4 NEW
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- ATTENDANCE AND GRADEBOOK -->
+
+        <div class="content-grid">
+
+
+            <!-- ATTENDANCE -->
+
+            <section class="panel" id="attendance">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Attendance Overview</h3>
+                        <p>Overall student attendance summary.</p>
+                    </div>
+
+                    <a href="#attendance" class="view-all">
+                        Details
+                    </a>
+
+                </div>
+
+
+                <div class="attendance-summary">
+
+                    <div class="attendance-number">
+
+                        <strong>94%</strong>
+
+                        <span>Average attendance</span>
+
+                    </div>
+
+
+                    <div class="attendance-progress">
+
+                        <span>94%</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="attendance-legend">
+
+                    <div class="legend-item">
+
+                        <div class="legend-label">
+
+                            <span class="legend-dot" style="background:var(--success)"></span>
+
+                            Present
+
+                        </div>
+
+                        <strong>94%</strong>
+
+                    </div>
+
+
+                    <div class="legend-item">
+
+                        <div class="legend-label">
+
+                            <span class="legend-dot" style="background:var(--warning)"></span>
+
+                            Late
+
+                        </div>
+
+                        <strong>4%</strong>
+
+                    </div>
+
+
+                    <div class="legend-item">
+
+                        <div class="legend-label">
+
+                            <span class="legend-dot" style="background:var(--red)"></span>
+
+                            Absent
+
+                        </div>
+
+                        <strong>2%</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- GRADEBOOK -->
+
+            <section class="panel" id="gradebook">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Student Performance</h3>
+                        <p>Academic performance overview.</p>
+                    </div>
+
+                    <a href="#gradebook" class="view-all">
+                        Gradebook
+                    </a>
+
+                </div>
+
+
+                <div style="margin-top:22px">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+
+                        <span style="font-size:11px;color:var(--gray)">
+                            General English A2
+                        </span>
+
+                        <strong style="font-size:11px;color:var(--navy)">
+                            86%
+                        </strong>
+
+                    </div>
+
+                    <div style="height:8px;background:#EDF1F6;border-radius:20px;overflow:hidden">
+
+                        <div style="width:86%;height:100%;background:var(--blue);border-radius:20px"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div style="margin-top:22px">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+
+                        <span style="font-size:11px;color:var(--gray)">
+                            Speaking Skills B1
+                        </span>
+
+                        <strong style="font-size:11px;color:var(--navy)">
+                            78%
+                        </strong>
+
+                    </div>
+
+                    <div style="height:8px;background:#EDF1F6;border-radius:20px;overflow:hidden">
+
+                        <div style="width:78%;height:100%;background:var(--success);border-radius:20px"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div style="margin-top:22px">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+
+                        <span style="font-size:11px;color:var(--gray)">
+                            IELTS Preparation
+                        </span>
+
+                        <strong style="font-size:11px;color:var(--navy)">
+                            91%
+                        </strong>
+
+                    </div>
+
+                    <div style="height:8px;background:#EDF1F6;border-radius:20px;overflow:hidden">
+
+                        <div style="width:91%;height:100%;background:var(--blue-light);border-radius:20px"></div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section id="resources">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>Quick Actions</h3>
+
+                    <p>Access your most important teaching tools.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <a href="#attendance" class="quick-action">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <h4>Take Attendance</h4>
+
+                </a>
+
+
+                <a href="#assignments" class="quick-action">
+
+                    <i class="fa-solid fa-file-circle-plus"></i>
+
+                    <h4>Create Assignment</h4>
+
+                </a>
+
+
+                <a href="#gradebook" class="quick-action">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h4>Enter Grades</h4>
+
+                </a>
+
+
+                <a href="#schedule" class="quick-action">
+
+                    <i class="fa-solid fa-calendar-plus"></i>
+
+                    <h4>Manage Schedule</h4>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 <strong>FLUENT Flow</strong>. All rights reserved.
+            </p>
+
+            <p>
+                Empowering English learners worldwide.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- TOAST -->
+
+    <div class="toast" id="toast"></div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        /* =========================================
+           MOBILE SIDEBAR
+        ========================================= */
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+        function openSidebar() {
+
+            sidebar.classList.add("open");
+            sidebarOverlay.classList.add("show");
+
+        }
+
+        function closeSidebar() {
+
+            sidebar.classList.remove("open");
+            sidebarOverlay.classList.remove("show");
+
+        }
+
+        menuToggle.addEventListener("click", function () {
+
+            if (sidebar.classList.contains("open")) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+
+        });
+
+        sidebarOverlay.addEventListener("click", closeSidebar);
+
+
+        document.querySelectorAll(".sidebar-menu a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                if (window.innerWidth <= 900) {
+                    closeSidebar();
+                }
+
+                document.querySelectorAll(".sidebar-menu a").forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+                if (this.getAttribute("href").startsWith("#")) {
+                    this.classList.add("active");
+                }
+
+            });
+
+        });
+
+
+        /* =========================================
+           TEACHER INFORMATION
+        ========================================= */
+
+        function getTeacherData() {
+
+            try {
+
+                const savedUser = sessionStorage.getItem("fluentflow_user");
+
+                if (!savedUser) {
+                    return null;
+                }
+
+                const user = JSON.parse(savedUser);
+
+                if (!user || typeof user !== "object" || Array.isArray(user)) {
+                    return null;
+                }
+
+                return user;
+
+            } catch (error) {
+
+                console.warn("Could not read teacher information:", error);
+
+                return null;
+
+            }
+
+        }
+
+
+        function getInitials(name) {
+
+            if (typeof name !== "string" || !name.trim()) {
+                return "T";
+            }
+
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part.charAt(0).toUpperCase())
+                .join("");
+
+        }
+
+
+        function updateTeacherInformation() {
+
+            const user = getTeacherData();
+
+            let teacherName = "Teacher";
+
+            if (user) {
+
+                const possibleName =
+                    user.fullName ||
+                    user.name ||
+                    user.firstName ||
+                    user.username;
+
+                if (
+                    typeof possibleName === "string" &&
+                    possibleName.trim()
+                ) {
+
+                    teacherName = possibleName.trim();
+
+                }
+
+            }
+
+            const initials = getInitials(teacherName);
+
+            document.getElementById("welcomeTeacherName").textContent = teacherName;
+
+            document.getElementById("topTeacherName").textContent = teacherName;
+
+            document.getElementById("sidebarTeacherName").textContent = teacherName;
+
+            document.getElementById("topInitials").textContent = initials;
+
+            document.getElementById("sidebarInitials").textContent = initials;
+
+        }
+
+        updateTeacherInformation();
+
+
+        /* =========================================
+           TOAST NOTIFICATIONS
+        ========================================= */
+
+        const toast = document.getElementById("toast");
+
+        let toastTimer;
+
+        function showToast(message) {
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function() {
+
+                toast.classList.remove("show");
+
+            }, 2800);
+
+        }
+
+
+        /* =========================================
+           NOTIFICATION BUTTON
+        ========================================= */
+
+        document
+            .getElementById("notificationButton")
+            .addEventListener("click", function() {
+
+                showToast("You have no new notifications.");
+
+            });
+
+
+        /* =========================================
+           PLACEHOLDER SECTIONS
+        ========================================= */
+
+        const placeholderLinks = [
+            "#messages",
+            "#profile",
+            "#settings"
+        ];
+
+        document.querySelectorAll(".sidebar-menu a").forEach(function(link) {
+
+            const target = link.getAttribute("href");
+
+            if (placeholderLinks.includes(target)) {
+
+                link.addEventListener("click", function(event) {
+
+                    event.preventDefault();
+
+                    showToast("This feature will be available in a future update.");
+
+                });
+
+            }
+
+        });
+
+
+        /* =========================================
+           QUICK ACTIONS
+        ========================================= */
+
+        document.querySelectorAll(".quick-action").forEach(function(action) {
+
+            action.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const label = this.querySelector("h4").textContent;
+
+                showToast(label + " will be available when the teaching system is connected.");
+
+            });
+
+        });
+
+
+        /* =========================================
+           RESPONSIVE CLEANUP
+        ========================================= */
+
+        window.addEventListener("resize", function() {
+
+            if (window.innerWidth > 900) {
+                closeSidebar();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```

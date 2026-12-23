@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071A33">
+
+    <title>Payment | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        :root {
+            --navy: #071A33;
+            --navy-light: #0D274A;
+            --dark-blue: #123B70;
+            --blue: #1769E0;
+            --blue-light: #4B91F5;
+            --red: #E5484D;
+            --white: #FFFFFF;
+            --light: #F5F8FC;
+            --light-blue: #EAF2FF;
+            --gray: #64748B;
+            --dark: #172033;
+            --border: #E5EAF2;
+            --success: #16A36A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--light);
+            color: var(--dark);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        body[dir="rtl"] {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        /* HEADER */
+
+        .payment-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1250px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo img {
+            width: 155px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .secure-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--success);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* MAIN */
+
+        .payment-main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 50px 25px 90px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light-blue);
+            color: var(--blue);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .page-heading h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 5vw, 42px);
+            color: var(--navy);
+            margin: 0 0 12px;
+        }
+
+        .page-heading p {
+            max-width: 550px;
+            margin: auto;
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* PROGRESS */
+
+        .progress-container {
+            max-width: 720px;
+            margin: 0 auto 45px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: "";
+            position: absolute;
+            top: 19px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 19px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--blue);
+        }
+
+        .progress-step {
+            width: 25%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 39px;
+            height: 39px;
+            margin: auto auto 10px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border);
+            color: var(--gray);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .progress-step.completed .step-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white;
+        }
+
+        .progress-step.active .step-circle {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(23,105,224,.12);
+        }
+
+        .progress-step span {
+            color: var(--gray);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .progress-step.active span {
+            color: var(--blue);
+        }
+
+        /* PAYMENT GRID */
+
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .payment-left {
+            min-width: 0;
+        }
+
+        .payment-card,
+        .order-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .card-heading {
+            padding: 22px 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-heading h2 {
+            color: var(--navy);
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .card-heading h2 i {
+            color: var(--blue);
+            margin-right: 8px;
+        }
+
+        .card-heading p {
+            color: var(--gray);
+            font-size: 11px;
+            margin: 7px 0 0;
+        }
+
+        /* PAYMENT METHODS */
+
+        .payment-methods {
+            padding: 22px 25px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .payment-method {
+            display: block;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .payment-method input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .method-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            transition: .25s;
+        }
+
+        .payment-method input:checked + .method-box {
+            border-color: var(--blue);
+            background: #F5F9FF;
+            box-shadow: 0 0 0 2px rgba(23,105,224,.08);
+        }
+
+        .method-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--light-blue);
+            color: var(--blue);
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .method-content {
+            flex: 1;
+        }
+
+        .method-content strong {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .method-content span {
+            display: block;
+            color: var(--gray);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .method-radio {
+            width: 19px;
+            height: 19px;
+            border: 2px solid #C7D1DF;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .payment-method input:checked + .method-box .method-radio {
+            border: 6px solid var(--blue);
+        }
+
+        /* PAYMENT DETAILS */
+
+        .payment-details {
+            display: none;
+            padding: 0 25px 25px;
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+
+        .details-panel {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 20px;
+        }
+
+        .details-panel h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin: 0 0 15px;
+        }
+
+        .details-panel p {
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            padding: 13px;
+            outline: none;
+            color: var(--dark);
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(23,105,224,.08);
+        }
+
+        .field-note {
+            color: var(--gray);
+            font-size: 10px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        /* NOTICE */
+
+        .payment-warning {
+            display: flex;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #FFF8E8;
+            border: 1px solid #F5E5B7;
+            color: #916B16;
+            margin-top: 15px;
+        }
+
+        .payment-warning i {
+            margin-top: 2px;
+        }
+
+        .payment-warning p {
+            margin: 0;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* ORDER SUMMARY */
+
+        .order-card {
+            position: sticky;
+            top: 95px;
+        }
+
+        .order-header {
+            padding: 23px;
+            background: linear-gradient(135deg, var(--navy), var(--dark-blue));
+            color: white;
+        }
+
+        .order-header h2 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .order-header p {
+            color: #C3D4EA;
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .order-body {
+            padding: 23px;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .order-row span {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .order-row strong {
+            color: var(--navy);
+            font-size: 11px;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .order-divider {
+            border-top: 1px dashed var(--border);
+            margin: 20px 0;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .order-total span {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .order-total strong {
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .price-status {
+            background: var(--light-blue);
+            color: var(--blue);
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        .price-status i {
+            margin-right: 5px;
+        }
+
+        /* SUBMIT */
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            border: none;
+            border-radius: 9px;
+            padding: 15px;
+            background: var(--blue);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: var(--blue);
+        }
+
+        /* SECURITY */
+
+        .security-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 20px;
+            color: var(--success);
+        }
+
+        .security-info i {
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .security-info p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .payment-footer {
+            background: #041225;
+            color: #A7B8CE;
+            padding: 28px 25px;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-inner p {
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #A7B8CE;
+            font-size: 11px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* MESSAGE */
+
+        .form-message {
+            display: none;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #FFF0F0;
+            color: #B42318;
+            border: 1px solid #FFD5D5;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #EAF8F1;
+            color: #247A50;
+            border: 1px solid #C7EBD7;
+        }
+
+        /* RTL */
+
+        [dir="rtl"] .card-heading h2 i {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+
+        [dir="rtl"] .price-status i {
+            margin-right: 0;
+            margin-left: 5px;
+        }
+
+        [dir="rtl"] .order-row strong {
+            text-align: left;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-card {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .payment-main {
+                padding: 35px 17px 65px;
+            }
+
+            .header-inner {
+                padding: 10px 17px;
+            }
+
+            .brand-logo img {
+                width: 125px;
+            }
+
+            .secure-label {
+                font-size: 9px;
+            }
+
+            .card-heading {
+                padding: 19px;
+            }
+
+            .payment-methods {
+                padding: 18px;
+            }
+
+            .payment-details {
+                padding: 0 18px 20px;
+            }
+
+            .method-box {
+                padding: 13px;
+                gap: 10px;
+            }
+
+            .method-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 16px;
+            }
+
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .secure-label span {
+                display: none;
+            }
+
+            .method-content strong {
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="payment-header">
+
+        <div class="header-inner">
+
+            <a href="../index.html" class="brand-logo">
+
+                <img src="../assets/fluent_flow_original_blue (1).png" alt="FLUENT Flow">
+
+            </a>
+
+            <div class="secure-label">
+
+                <i class="fas fa-lock"></i>
+
+                <span>Secure Registration Process</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="payment-main">
+
+
+        <!-- HEADING -->
+
+        <section class="page-heading">
+
+            <span class="heading-badge">
+
+                <i class="fas fa-wallet"></i>
+
+                PAYMENT INFORMATION
+
+            </span>
+
+            <h1>Complete Your Registration</h1>
+
+            <p>
+                Choose your preferred payment method and review your
+                registration details before submitting your request.
+            </p>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-container">
+
+            <div class="progress-steps">
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step completed">
+
+                    <div class="step-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+
+                    <span>Level</span>
+
+                </div>
+
+                <div class="progress-step completed">
+
+                    <div class="step-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+
+                    <span>Course</span>
+
+                </div>
+
+                <div class="progress-step completed">
+
+                    <div class="step-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+
+                    <span>Teacher</span>
+
+                </div>
+
+                <div class="progress-step active">
+
+                    <div class="step-circle">04</div>
+
+                    <span>Payment</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT LAYOUT -->
+
+        <form id="paymentForm">
+
+            <div class="payment-layout">
+
+
+                <!-- LEFT -->
+
+                <div class="payment-left">
+
+
+                    <!-- PAYMENT METHOD -->
+
+                    <section class="payment-card">
+
+                        <div class="card-heading">
+
+                            <h2>
+                                <i class="fas fa-credit-card"></i>
+                                Choose Payment Method
+                            </h2>
+
+                            <p>
+                                Select how you would prefer to arrange your payment.
+                            </p>
+
+                        </div>
+
+
+                        <div class="payment-methods">
+
+
+                            <label class="payment-method">
+
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="bank"
+                                    checked
+                                >
+
+                                <span class="method-box">
+
+                                    <span class="method-icon">
+                                        <i class="fas fa-building-columns"></i>
+                                    </span>
+
+                                    <span class="method-content">
+
+                                        <strong>Bank Transfer</strong>
+
+                                        <span>
+                                            Arrange payment through an approved bank transfer.
+                                        </span>
+
+                                    </span>
+
+                                    <span class="method-radio"></span>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="payment-method">
+
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="money-transfer"
+                                >
+
+                                <span class="method-box">
+
+                                    <span class="method-icon">
+                                        <i class="fas fa-money-bill-transfer"></i>
+                                    </span>
+
+                                    <span class="method-content">
+
+                                        <strong>Money Transfer</strong>
+
+                                        <span>
+                                            Provide transfer information for manual verification.
+                                        </span>
+
+                                    </span>
+
+                                    <span class="method-radio"></span>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="payment-method">
+
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="cash"
+                                >
+
+                                <span class="method-box">
+
+                                    <span class="method-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </span>
+
+                                    <span class="method-content">
+
+                                        <strong>Cash / Direct Coordination</strong>
+
+                                        <span>
+                                            Contact the academy to arrange payment details.
+                                        </span>
+
+                                    </span>
+
+                                    <span class="method-radio"></span>
+
+                                </span>
+
+                            </label>
+
+
+                        </div>
+
+
+                        <!-- BANK DETAILS -->
+
+                        <div class="payment-details active" id="bankDetails">
+
+                            <div class="details-panel">
+
+                                <h3>
+                                    <i class="fas fa-building-columns"></i>
+                                    Bank Transfer Information
+                                </h3>
+
+                                <p>
+                                    Bank account information has not yet been
+                                    configured by FLUENT Flow. Please submit
+                                    your registration request and wait for
+                                    official payment instructions.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MONEY TRANSFER -->
+
+                        <div class="payment-details" id="moneyDetails">
+
+                            <div class="details-panel">
+
+                                <h3>
+                                    Money Transfer Information
+                                </h3>
+
+                                <div class="form-group">
+
+                                    <label for="transferService">
+                                        Transfer Service
+                                    </label>
+
+                                    <select id="transferService">
+
+                                        <option value="">
+                                            Select a service
+                                        </option>
+
+                                        <option value="Western Union">
+                                            Western Union
+                                        </option>
+
+                                        <option value="MoneyGram">
+                                            MoneyGram
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="transferReference">
+                                        Transfer Reference (Optional)
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="transferReference"
+                                        placeholder="Enter reference number"
+                                    >
+
+                                    <p class="field-note">
+                                        Do not share sensitive banking credentials
+                                        or passwords.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CASH -->
+
+                        <div class="payment-details" id="cashDetails">
+
+                            <div class="details-panel">
+
+                                <h3>
+                                    Direct Payment Coordination
+                                </h3>
+
+                                <p>
+                                    You can submit your registration request
+                                    without making an online payment.
+                                    The FLUENT Flow team can coordinate
+                                    the available payment arrangements with you.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </section>
+
+
+                    <!-- CONTACT DETAILS -->
+
+                    <section class="payment-card">
+
+                        <div class="card-heading">
+
+                            <h2>
+                                <i class="fas fa-user"></i>
+                                Contact Information
+                            </h2>
+
+                            <p>
+                                Provide the information needed to follow up
+                                on your registration request.
+                            </p>
+
+                        </div>
+
+
+                        <div class="payment-methods">
+
+                            <div class="form-group">
+
+                                <label for="studentName">
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentName"
+                                    name="studentName"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="studentEmail">
+                                    Email Address *
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="studentEmail"
+                                    name="studentEmail"
+                                    placeholder="example@email.com"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="studentPhone">
+                                    Phone Number *
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="studentPhone"
+                                    name="studentPhone"
+                                    placeholder="+93 ..."
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="additionalMessage">
+                                    Additional Message (Optional)
+                                </label>
+
+                                <textarea
+                                    id="additionalMessage"
+                                    name="additionalMessage"
+                                    placeholder="Write any additional information..."
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- WARNING -->
+
+                    <div class="payment-warning">
+
+                        <i class="fas fa-circle-info"></i>
+
+                        <p>
+                            This is a registration request interface.
+                            No online payment is processed here.
+                            Do not send money until you receive
+                            official payment instructions from the academy.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- RIGHT SUMMARY -->
+
+                <aside class="order-card">
+
+
+                    <div class="order-header">
+
+                        <h2>Order Summary</h2>
+
+                        <p>Your selected learning program.</p>
+
+                    </div>
+
+
+                    <div class="order-body">
+
+
+                        <div class="order-row">
+
+                            <span>Student</span>
+
+                            <strong id="summaryStudent">Not provided</strong>
+
+                        </div>
+
+
+                        <div class="order-row">
+
+                            <span>English Level</span>
+
+                            <strong id="summaryLevel">—</strong>
+
+                        </div>
+
+
+                        <div class="order-row">
+
+                            <span>Course</span>
+
+                            <strong id="summaryCourse">—</strong>
+
+                        </div>
+
+
+                        <div class="order-row">
+
+                            <span>Teacher</span>
+
+                            <strong id="summaryTeacher">—</strong>
+
+                        </div>
+
+
+                        <div class="order-row">
+
+                            <span>Class Type</span>
+
+                            <strong id="summaryClassType">—</strong>
+
+                        </div>
+
+
+                        <div class="order-divider"></div>
+
+
+                        <div class="order-total">
+
+                            <span>Total Amount</span>
+
+                            <strong>To Be Announced</strong>
+
+                        </div>
+
+
+                        <div class="price-status">
+
+                            <i class="fas fa-info-circle"></i>
+
+                            Official course pricing will be provided
+                            after the academy confirms the program details.
+
+                        </div>
+
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+
+                            Submit Registration Request
+
+                            <i class="fas fa-arrow-right"></i>
+
+                        </button>
+
+
+                        <a href="confirmation.html" class="back-link">
+
+                            <i class="fas fa-arrow-left"></i>
+
+                            Back to Review
+
+                        </a>
+
+
+                        <div class="security-info">
+
+                            <i class="fas fa-shield-halved"></i>
+
+                            <p>
+                                Your information is not being sent
+                                to a payment provider at this stage.
+                            </p>
+
+                        </div>
+
+
+                        <div id="formMessage" class="form-message"></div>
+
+
+                    </div>
+
+                </aside>
+
+
+            </div>
+
+        </form>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="payment-footer">
+
+        <div class="footer-inner">
+
+            <p>
+                © <span id="currentYear"></span> FLUENT Flow.
+                All rights reserved.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="../index.html">Home</a>
+
+                <a href="courses.html">Courses</a>
+
+                <a href="teachers.html">Teachers</a>
+
+                <a href="login.html">Login</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            // CURRENT YEAR
+
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+
+            // READ SELECTION
+
+            let selection = {};
+
+            try {
+
+                selection = JSON.parse(
+                    sessionStorage.getItem("fluentflow_selection") || "{}"
+                );
+
+            } catch (error) {
+
+                selection = {};
+
+            }
+
+
+            // CHECK REQUIRED SELECTIONS
+
+            if (!selection.course || !selection.teacher) {
+
+                alert(
+                    "Please complete your course and teacher selection first."
+                );
+
+                window.location.href = "class-selection.html";
+
+                return;
+
+            }
+
+
+            // HELPER
+
+            function getValue(...values) {
+
+                return values.find(value =>
+                    value !== undefined &&
+                    value !== null &&
+                    String(value).trim() !== ""
+                );
+
+            }
+
+
+            const level = getValue(
+                selection.level,
+                selection.selectedLevel,
+                selection.englishLevel
+            );
+
+            const course = getValue(
+                selection.course,
+                selection.courseName,
+                selection.selectedCourse
+            );
+
+            const teacher = getValue(
+                selection.teacher,
+                selection.teacherName,
+                selection.selectedTeacher
+            );
+
+            const classType = getValue(
+                selection.classType,
+                selection.type,
+                selection.class
+            );
+
+
+            // DISPLAY ORDER SUMMARY
+
+            document.getElementById("summaryLevel").textContent =
+                level || "Not specified";
+
+            document.getElementById("summaryCourse").textContent =
+                course || "Not specified";
+
+            document.getElementById("summaryTeacher").textContent =
+                teacher || "Not specified";
+
+            document.getElementById("summaryClassType").textContent =
+                classType || "Not specified";
+
+
+            // PAYMENT METHOD SWITCHING
+
+            const paymentRadios = document.querySelectorAll(
+                'input[name="paymentMethod"]'
+            );
+
+            const paymentPanels = {
+                bank: document.getElementById("bankDetails"),
+                "money-transfer": document.getElementById("moneyDetails"),
+                cash: document.getElementById("cashDetails")
+            };
+
+
+            paymentRadios.forEach(radio => {
+
+                radio.addEventListener("change", function () {
+
+                    Object.values(paymentPanels).forEach(panel => {
+                        panel.classList.remove("active");
+                    });
+
+                    if (paymentPanels[this.value]) {
+                        paymentPanels[this.value].classList.add("active");
+                    }
+
+                });
+
+            });
+
+
+            // UPDATE STUDENT NAME IN SUMMARY
+
+            document.getElementById("studentName")
+                .addEventListener("input", function () {
+
+                    document.getElementById("summaryStudent").textContent =
+                        this.value.trim() || "Not provided";
+
+                });
+
+
+            // FORM SUBMISSION
+
+            const paymentForm = document.getElementById("paymentForm");
+
+            const formMessage = document.getElementById("formMessage");
+
+            paymentForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                formMessage.className = "form-message";
+                formMessage.textContent = "";
+
+
+                if (!paymentForm.reportValidity()) {
+                    return;
+                }
+
+
+                const paymentMethod = document.querySelector(
+                    'input[name="paymentMethod"]:checked'
+                ).value;
+
+
+                const studentName =
+                    document.getElementById("studentName").value.trim();
+
+                const studentEmail =
+                    document.getElementById("studentEmail").value.trim();
+
+                const studentPhone =
+                    document.getElementById("studentPhone").value.trim();
+
+                const additionalMessage =
+                    document.getElementById("additionalMessage").value.trim();
+
+
+                const transferService =
+                    document.getElementById("transferService").value;
+
+                const transferReference =
+                    document.getElementById("transferReference").value.trim();
+
+
+                if (paymentMethod === "money-transfer" && !transferService) {
+
+                    formMessage.textContent =
+                        "Please select a money transfer service.";
+
+                    formMessage.classList.add("error");
+
+                    return;
+
+                }
+
+
+                // SAVE REGISTRATION REQUEST LOCALLY
+
+                const registration = {
+
+                    registrationId:
+                        "FF-" + Date.now(),
+
+                    studentName: studentName,
+
+                    studentEmail: studentEmail,
+
+                    studentPhone: studentPhone,
+
+                    additionalMessage: additionalMessage,
+
+                    paymentMethod: paymentMethod,
+
+                    transferService:
+                        paymentMethod === "money-transfer"
+                            ? transferService
+                            : "",
+
+                    transferReference:
+                        paymentMethod === "money-transfer"
+                            ? transferReference
+                            : "",
+
+                    course: course,
+
+                    level: level || "",
+
+                    teacher: teacher,
+
+                    teacherId: selection.teacherId || "",
+
+                    classType: classType || "",
+
+                    preferredTime:
+                        selection.preferredTime ||
+                        selection.time ||
+                        "",
+
+                    learningPath:
+                        selection.learningPath ||
+                        selection.path ||
+                        "",
+
+                    status: "pending",
+
+                    createdAt: new Date().toISOString()
+
+                };
+
+
+                sessionStorage.setItem(
+                    "fluentflow_registration",
+                    JSON.stringify(registration)
+                );
+
+
+                // MOVE TO CONFIRMATION RESULT
+
+                window.location.href = "confirmation.html?submitted=1";
+
+            });
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>

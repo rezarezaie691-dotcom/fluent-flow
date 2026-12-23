@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071A33">
+
+    <title>Teacher Profile | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #071A33;
+            --navy-light: #0D274A;
+            --dark-blue: #123B70;
+            --blue: #1769E0;
+            --blue-light: #4B91F5;
+            --red: #E5484D;
+            --white: #FFFFFF;
+            --light: #F5F8FC;
+            --light-blue: #EAF2FF;
+            --gray: #64748B;
+            --dark: #172033;
+            --border: #E5EAF2;
+            --success: #16A36A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--light);
+            color: var(--dark);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        body[dir="rtl"] {
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* HEADER */
+
+        .profile-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1250px;
+            margin: auto;
+            padding: 13px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand-logo img {
+            width: 155px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .main-nav a {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .main-nav a:hover {
+            color: var(--blue);
+        }
+
+        .header-login {
+            color: var(--navy);
+            border: 1px solid var(--border);
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px 25px 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .breadcrumb a {
+            color: var(--blue);
+        }
+
+        .breadcrumb i {
+            font-size: 9px;
+        }
+
+        /* MAIN */
+
+        .profile-main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 25px 90px;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* SIDEBAR */
+
+        .profile-sidebar {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            position: sticky;
+            top: 105px;
+        }
+
+        .profile-cover {
+            height: 115px;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,.25), transparent 35%),
+                linear-gradient(135deg, #071A33, #1769E0);
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            border: 6px solid white;
+            background: #EAF2FF;
+            position: relative;
+            margin: -75px auto 18px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            color: #8BAEDC;
+            font-size: 65px;
+        }
+
+        .profile-sidebar-content {
+            padding: 0 25px 28px;
+            text-align: center;
+        }
+
+        .teacher-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #E8F8F0;
+            color: var(--success);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .teacher-status i {
+            font-size: 7px;
+        }
+
+        .profile-sidebar h1 {
+            color: var(--navy);
+            font-size: 25px;
+            margin: 15px 0 6px;
+        }
+
+        .teacher-title {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 0 20px;
+        }
+
+        .profile-location {
+            color: var(--gray);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .profile-location i {
+            color: var(--blue);
+            margin-right: 5px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .sidebar-statistics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .sidebar-stat strong {
+            display: block;
+            color: var(--navy);
+            font-size: 21px;
+        }
+
+        .sidebar-stat span {
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        .select-teacher-btn {
+            display: block;
+            width: 100%;
+            border: none;
+            background: var(--blue);
+            color: white;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: .25s;
+        }
+
+        .select-teacher-btn:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .sidebar-note {
+            color: var(--gray);
+            font-size: 10px;
+            line-height: 1.8;
+            margin: 13px 0 0;
+        }
+
+        /* CONTENT */
+
+        .profile-content {
+            min-width: 0;
+        }
+
+        .profile-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .profile-section h2 {
+            color: var(--navy);
+            font-size: 21px;
+            margin: 0 0 18px;
+        }
+
+        .profile-section h2 i {
+            color: var(--blue);
+            margin-right: 9px;
+            font-size: 17px;
+        }
+
+        .about-text {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 2;
+            margin: 0;
+        }
+
+        /* SPECIALTIES */
+
+        .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .specialty-item {
+            padding: 17px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .specialty-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--light-blue);
+            color: var(--blue);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .specialty-item strong {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .specialty-item span {
+            color: var(--gray);
+            font-size: 10px;
+        }
+
+        /* SKILLS */
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 10px 15px;
+            background: var(--light-blue);
+            color: var(--blue);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* LEVELS */
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 9px;
+        }
+
+        .level-box {
+            background: var(--light);
+            border: 1px solid var(--border);
+            padding: 15px 5px;
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        .level-box strong {
+            display: block;
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .level-box span {
+            color: var(--gray);
+            font-size: 9px;
+        }
+
+        /* LEARNING STYLE */
+
+        .learning-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .learning-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .learning-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            background: var(--light-blue);
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            flex-shrink: 0;
+        }
+
+        .learning-item strong {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .learning-item p {
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* COURSE NOTICE */
+
+        .course-notice {
+            display: none;
+            background: var(--light-blue);
+            border: 1px solid #D2E3FF;
+            border-radius: 12px;
+            padding: 16px 19px;
+            margin-bottom: 22px;
+        }
+
+        .course-notice.show {
+            display: block;
+        }
+
+        .course-notice p {
+            margin: 0;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .course-notice strong {
+            color: var(--blue);
+        }
+
+        /* NOT FOUND */
+
+        .not-found {
+            display: none;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 70px 25px;
+        }
+
+        .not-found.show {
+            display: block;
+        }
+
+        .not-found i {
+            color: #A8B8CC;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .not-found h2 {
+            color: var(--navy);
+        }
+
+        .not-found p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        .profile-footer {
+            background: #041225;
+            color: #A7B8CE;
+            padding: 30px 25px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-inner p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #A7B8CE;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* RTL */
+
+        [dir="rtl"] .profile-section,
+        [dir="rtl"] .profile-sidebar-content {
+            text-align: right;
+        }
+
+        [dir="rtl"] .profile-sidebar-content {
+            text-align: center;
+        }
+
+        [dir="rtl"] .profile-section h2 i {
+            margin-right: 0;
+            margin-left: 9px;
+        }
+
+        [dir="rtl"] .profile-location i {
+            margin-right: 0;
+            margin-left: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .profile-layout {
+                grid-template-columns: 280px 1fr;
+                gap: 20px;
+            }
+
+            .levels-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                padding: 12px 18px;
+            }
+
+            .brand-logo img {
+                width: 125px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .profile-main {
+                padding: 15px 18px 65px;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                position: static;
+            }
+
+            .profile-section {
+                padding: 22px;
+            }
+
+            .profile-section h2 {
+                font-size: 19px;
+            }
+
+            .specialty-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .levels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-sidebar h1 {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="profile-header">
+
+        <div class="header-inner">
+
+            <a href="../index.html" class="brand-logo">
+                <img src="../assets/fluent_flow_original_blue (1).png" alt="FLUENT Flow">
+            </a>
+
+            <nav class="main-nav">
+                <a href="../index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="teachers.html">Teachers</a>
+            </nav>
+
+            <a href="login.html" class="header-login">
+                Log In
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="../index.html">Home</a>
+
+        <i class="fas fa-chevron-right"></i>
+
+        <a href="teachers.html">Teachers</a>
+
+        <i class="fas fa-chevron-right"></i>
+
+        <span>Teacher Profile</span>
+
+    </div>
+
+
+    <!-- MAIN -->
+    <main class="profile-main">
+
+        <div class="not-found" id="notFound">
+
+            <i class="fas fa-user-slash"></i>
+
+            <h2>Teacher Not Found</h2>
+
+            <p>
+                The teacher profile you are looking for could not be found.
+            </p>
+
+            <a href="teachers.html" class="back-btn">
+                Browse Teachers
+            </a>
+
+        </div>
+
+
+        <div class="profile-layout" id="profileLayout">
+
+            <!-- SIDEBAR -->
+            <aside class="profile-sidebar">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-avatar">
+
+                    <img id="teacherImage" src="" alt="Teacher">
+
+                    <div class="avatar-fallback" id="avatarFallback">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+
+                </div>
+
+                <div class="profile-sidebar-content">
+
+                    <span class="teacher-status">
+                        <i class="fas fa-circle"></i>
+                        Available for Learning
+                    </span>
+
+                    <h1 id="teacherName">Teacher Name</h1>
+
+                    <p class="teacher-title" id="teacherTitle">
+                        English Language Instructor
+                    </p>
+
+                    <p class="profile-location">
+                        <i class="fas fa-globe"></i>
+                        Online Teaching
+                    </p>
+
+                    <div class="sidebar-divider"></div>
+
+                    <div class="sidebar-statistics">
+
+                        <div class="sidebar-stat">
+                            <strong id="teacherExperience">--</strong>
+                            <span>Experience</span>
+                        </div>
+
+                        <div class="sidebar-stat">
+                            <strong id="teacherLevels">--</strong>
+                            <span>Teaching Levels</span>
+                        </div>
+
+                    </div>
+
+                    <button class="select-teacher-btn" id="selectTeacherBtn">
+
+                        <i class="fas fa-check-circle"></i>
+                        Select This Teacher
+
+                    </button>
+
+                    <p class="sidebar-note">
+                        Your selection will be saved temporarily
+                        while you continue the registration process.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
+            <!-- PROFILE CONTENT -->
+            <div class="profile-content">
+
+
+                <!-- SELECTED COURSE -->
+                <div class="course-notice" id="courseNotice">
+
+                    <p>
+                        <i class="fas fa-book-open"></i>
+                        Selected Course:
+                        <strong id="courseName"></strong>
+                    </p>
+
+                </div>
+
+
+                <!-- ABOUT -->
+                <section class="profile-section">
+
+                    <h2>
+                        <i class="fas fa-user"></i>
+                        About the Teacher
+                    </h2>
+
+                    <p class="about-text" id="teacherAbout"></p>
+
+                </section>
+
+
+                <!-- SPECIALTIES -->
+                <section class="profile-section">
+
+                    <h2>
+                        <i class="fas fa-graduation-cap"></i>
+                        Teaching Specialties
+                    </h2>
+
+                    <div class="specialty-grid" id="specialtyGrid"></div>
+
+                </section>
+
+
+                <!-- SKILLS -->
+                <section class="profile-section">
+
+                    <h2>
+                        <i class="fas fa-star"></i>
+                        Professional Skills
+                    </h2>
+
+                    <div class="skills-list" id="skillsList"></div>
+
+                </section>
+
+
+                <!-- LEVELS -->
+                <section class="profile-section">
+
+                    <h2>
+                        <i class="fas fa-chart-line"></i>
+                        Teaching Levels
+                    </h2>
+
+                    <div class="levels-grid" id="levelsGrid"></div>
+
+                </section>
+
+
+                <!-- TEACHING APPROACH -->
+                <section class="profile-section">
+
+                    <h2>
+                        <i class="fas fa-lightbulb"></i>
+                        Teaching Approach
+                    </h2>
+
+                    <div class="learning-list" id="learningList"></div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="profile-footer">
+
+        <div class="footer-inner">
+
+            <p>
+                © <span id="currentYear"></span> FLUENT Flow.
+                All rights reserved.
+            </p>
+
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const teachers = {
+
+                "sarah-johnson": {
+
+                    name: "Sarah Johnson",
+
+                    title: "Speaking & Fluency Instructor",
+
+                    image: "../assets/images/teachers/teacher-1.webp",
+
+                    experience: "5+ Years",
+
+                    levelCount: "B1–C2",
+
+                    about:
+                        "Sarah Johnson is a sample instructor profile focused on speaking, conversational English and fluency development. Her teaching approach emphasizes practical communication, confidence building and active participation. Students work through realistic conversations and structured speaking activities to improve their communication skills.",
+
+                    specialties: [
+                        {
+                            icon: "fa-comments",
+                            title: "Conversational English",
+                            description: "Everyday communication and interaction."
+                        },
+                        {
+                            icon: "fa-microphone",
+                            title: "Speaking Fluency",
+                            description: "Developing confident and natural speech."
+                        },
+                        {
+                            icon: "fa-volume-high",
+                            title: "Pronunciation",
+                            description: "Clear speech and accurate pronunciation."
+                        },
+                        {
+                            icon: "fa-users",
+                            title: "Group Discussions",
+                            description: "Building communication through interaction."
+                        }
+                    ],
+
+                    skills: [
+                        "Speaking",
+                        "Fluency",
+                        "Pronunciation",
+                        "Conversation",
+                        "Listening",
+                        "Confidence Building"
+                    ],
+
+                    levels: ["B1", "B2", "C1", "C2"],
+
+                    approach: [
+                        {
+                            icon: "fa-comments",
+                            title: "Practical Communication",
+                            description: "Learning through real conversations and everyday speaking situations."
+                        },
+                        {
+                            icon: "fa-bullseye",
+                            title: "Personal Feedback",
+                            description: "Identifying speaking difficulties and improving them step by step."
+                        },
+                        {
+                            icon: "fa-users",
+                            title: "Active Participation",
+                            description: "Encouraging learners to speak, discuss and express ideas."
+                        }
+                    ]
+
+                },
+
+
+                "david-williams": {
+
+                    name: "David Williams",
+
+                    title: "IELTS & Academic English Instructor",
+
+                    image: "../assets/images/teachers/teacher-2.webp",
+
+                    experience: "7+ Years",
+
+                    levelCount: "B2–C2",
+
+                    about:
+                        "David Williams is a sample instructor profile specializing in IELTS preparation and academic English. His teaching approach focuses on examination skills, academic vocabulary, writing structure and effective preparation strategies.",
+
+                    specialties: [
+                        {
+                            icon: "fa-certificate",
+                            title: "IELTS Preparation",
+                            description: "Structured preparation for IELTS test sections."
+                        },
+                        {
+                            icon: "fa-pen",
+                            title: "Academic Writing",
+                            description: "Developing organized and effective writing."
+                        },
+                        {
+                            icon: "fa-book-open",
+                            title: "Academic Reading",
+                            description: "Reading comprehension and analytical skills."
+                        },
+                        {
+                            icon: "fa-headphones",
+                            title: "Listening Skills",
+                            description: "Improving listening accuracy and understanding."
+                        }
+                    ],
+
+                    skills: [
+                        "IELTS",
+                        "Academic English",
+                        "Writing",
+                        "Reading",
+                        "Listening",
+                        "Exam Preparation"
+                    ],
+
+                    levels: ["B2", "C1", "C2"],
+
+                    approach: [
+                        {
+                            icon: "fa-list-check",
+                            title: "Structured Preparation",
+                            description: "Organizing learning around examination requirements."
+                        },
+                        {
+                            icon: "fa-file-lines",
+                            title: "Writing Feedback",
+                            description: "Improving writing organization, clarity and accuracy."
+                        },
+                        {
+                            icon: "fa-chart-line",
+                            title: "Progress Monitoring",
+                            description: "Tracking learning progress through practice activities."
+                        }
+                    ]
+
+                },
+
+
+                "emma-thompson": {
+
+                    name: "Emma Thompson",
+
+                    title: "General English & Grammar Instructor",
+
+                    image: "../assets/images/teachers/teacher-3.webp",
+
+                    experience: "6+ Years",
+
+                    levelCount: "A1–B2",
+
+                    about:
+                        "Emma Thompson is a sample instructor profile focused on General English and grammar development. Her teaching approach supports learners as they build a foundation in vocabulary, grammar, reading and everyday communication.",
+
+                    specialties: [
+                        {
+                            icon: "fa-book",
+                            title: "General English",
+                            description: "Developing balanced English language skills."
+                        },
+                        {
+                            icon: "fa-spell-check",
+                            title: "Grammar",
+                            description: "Understanding grammar through practical examples."
+                        },
+                        {
+                            icon: "fa-book-open",
+                            title: "Vocabulary",
+                            description: "Building useful vocabulary for everyday English."
+                        },
+                        {
+                            icon: "fa-globe",
+                            title: "Everyday English",
+                            description: "Using English in common real-life situations."
+                        }
+                    ],
+
+                    skills: [
+                        "Grammar",
+                        "Vocabulary",
+                        "Reading",
+                        "Writing",
+                        "Beginner English",
+                        "General English"
+                    ],
+
+                    levels: ["A1", "A2", "B1", "B2"],
+
+                    approach: [
+                        {
+                            icon: "fa-layer-group",
+                            title: "Step-by-Step Learning",
+                            description: "Building language knowledge gradually from simple to complex."
+                        },
+                        {
+                            icon: "fa-book-open",
+                            title: "Practical Examples",
+                            description: "Using examples and exercises to understand grammar."
+                        },
+                        {
+                            icon: "fa-seedling",
+                            title: "Strong Foundations",
+                            description: "Developing the basic skills needed for further learning."
+                        }
+                    ]
+
+                }
+
+            };
+
+
+            // GET TEACHER ID
+
+            const params = new URLSearchParams(window.location.search);
+
+            const teacherId = params.get("id");
+
+            const teacher = teachers[teacherId];
+
+
+            // CURRENT YEAR
+
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+
+            // CHECK TEACHER
+
+            if (!teacher) {
+
+                document.getElementById("profileLayout").style.display = "none";
+
+                document.getElementById("notFound").classList.add("show");
+
+                return;
+
+            }
+
+
+            // DISPLAY TEACHER DETAILS
+
+            document.title = teacher.name + " | FLUENT Flow";
+
+            document.getElementById("teacherName").textContent =
+                teacher.name;
+
+            document.getElementById("teacherTitle").textContent =
+                teacher.title;
+
+            document.getElementById("teacherExperience").textContent =
+                teacher.experience;
+
+            document.getElementById("teacherLevels").textContent =
+                teacher.levelCount;
+
+            document.getElementById("teacherAbout").textContent =
+                teacher.about;
+
+
+            // TEACHER IMAGE
+
+            const teacherImage = document.getElementById("teacherImage");
+
+            const avatarFallback = document.getElementById("avatarFallback");
+
+            teacherImage.src = teacher.image;
+
+            teacherImage.alt = teacher.name;
+
+            teacherImage.addEventListener("error", function () {
+
+                this.style.display = "none";
+
+                avatarFallback.style.display = "flex";
+
+            });
+
+
+            // SPECIALTIES
+
+            const specialtyGrid = document.getElementById("specialtyGrid");
+
+            teacher.specialties.forEach(item => {
+
+                const element = document.createElement("div");
+
+                element.className = "specialty-item";
+
+                const icon = document.createElement("div");
+                icon.className = "specialty-icon";
+
+                const iconElement = document.createElement("i");
+                iconElement.className = "fas " + item.icon;
+
+                icon.appendChild(iconElement);
+
+                const content = document.createElement("div");
+
+                const title = document.createElement("strong");
+                title.textContent = item.title;
+
+                const description = document.createElement("span");
+                description.textContent = item.description;
+
+                content.append(title, description);
+
+                element.append(icon, content);
+
+                specialtyGrid.appendChild(element);
+
+            });
+
+
+            // SKILLS
+
+            const skillsList = document.getElementById("skillsList");
+
+            teacher.skills.forEach(skill => {
+
+                const tag = document.createElement("span");
+
+                tag.className = "skill-tag";
+
+                tag.textContent = skill;
+
+                skillsList.appendChild(tag);
+
+            });
+
+
+            // LEVELS
+
+            const levelsGrid = document.getElementById("levelsGrid");
+
+            const levelNames = {
+                A1: "Beginner",
+                A2: "Elementary",
+                B1: "Intermediate",
+                B2: "Upper-Intermediate",
+                C1: "Advanced",
+                C2: "Proficiency"
+            };
+
+            teacher.levels.forEach(level => {
+
+                const box = document.createElement("div");
+
+                box.className = "level-box";
+
+                const strong = document.createElement("strong");
+                strong.textContent = level;
+
+                const span = document.createElement("span");
+                span.textContent = levelNames[level];
+
+                box.append(strong, span);
+
+                levelsGrid.appendChild(box);
+
+            });
+
+
+            // TEACHING APPROACH
+
+            const learningList = document.getElementById("learningList");
+
+            teacher.approach.forEach(item => {
+
+                const element = document.createElement("div");
+
+                element.className = "learning-item";
+
+                const icon = document.createElement("div");
+                icon.className = "learning-icon";
+
+                const iconElement = document.createElement("i");
+                iconElement.className = "fas " + item.icon;
+
+                icon.appendChild(iconElement);
+
+                const content = document.createElement("div");
+
+                const title = document.createElement("strong");
+                title.textContent = item.title;
+
+                const description = document.createElement("p");
+                description.textContent = item.description;
+
+                content.append(title, description);
+
+                element.append(icon, content);
+
+                learningList.appendChild(element);
+
+            });
+
+
+            // SHOW SELECTED COURSE
+
+            let selection = {};
+
+            try {
+
+                selection = JSON.parse(
+                    sessionStorage.getItem("fluentflow_selection") || "{}"
+                );
+
+            } catch (error) {
+
+                selection = {};
+
+            }
+
+
+            if (selection.course) {
+
+                document.getElementById("courseNotice").classList.add("show");
+
+                document.getElementById("courseName").textContent =
+                    selection.course;
+
+            }
+
+
+            // SELECT TEACHER
+
+            document.getElementById("selectTeacherBtn")
+                .addEventListener("click", function () {
+
+                    let currentSelection = {};
+
+                    try {
+
+                        currentSelection = JSON.parse(
+                            sessionStorage.getItem("fluentflow_selection") || "{}"
+                        );
+
+                    } catch (error) {
+
+                        currentSelection = {};
+
+                    }
+
+
+                    currentSelection.teacher = teacher.name;
+
+                    currentSelection.teacherId = teacherId;
+
+                    sessionStorage.setItem(
+                        "fluentflow_selection",
+                        JSON.stringify(currentSelection)
+                    );
+
+
+                    window.location.href = "confirmation.html";
+
+                });
+
+        });
+
+    </script>
+
+</body>
+</html>

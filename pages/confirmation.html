@@ -1,0 +1,1161 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Confirmation | FLUENT Flow</title>
+
+    <link rel="icon" href="../assets/images/Logo.webp.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           CONFIRMATION PAGE
+        ========================================= */
+
+        .confirmation-page {
+            min-height: 100vh;
+            background: var(--light, #F5F8FC);
+            padding: 55px 20px 90px;
+        }
+
+        .confirmation-container {
+            width: min(100%, 850px);
+            margin: 0 auto;
+        }
+
+        .confirmation-brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .confirmation-brand img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-brand h1 {
+            color: var(--navy, #071A33);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .confirmation-brand p {
+            color: var(--gray, #64748B);
+            font-size: 14px;
+        }
+
+        .confirmation-card {
+            background: #fff;
+            border: 1px solid var(--border, #E5EAF2);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(7, 26, 51, 0.07);
+        }
+
+        .confirmation-header {
+            padding: 38px 30px;
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                #071A33,
+                #123B70
+            );
+            color: #fff;
+        }
+
+        .confirmation-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 30px;
+        }
+
+        .confirmation-header h2 {
+            font-size: clamp(23px, 4vw, 31px);
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .confirmation-header p {
+            max-width: 520px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.78);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .confirmation-body {
+            padding: 35px;
+        }
+
+        .confirmation-section {
+            margin-bottom: 30px;
+        }
+
+        .confirmation-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .confirmation-section-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--navy, #071A33);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .confirmation-section-title i {
+            color: var(--blue, #1769E0);
+        }
+
+        .confirmation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .confirmation-item {
+            background: #F7F9FC;
+            border: 1px solid #EAF0F7;
+            padding: 16px;
+            border-radius: 13px;
+            min-width: 0;
+        }
+
+        .confirmation-item span {
+            display: block;
+            font-size: 12px;
+            color: #75839A;
+            margin-bottom: 7px;
+        }
+
+        .confirmation-item strong {
+            display: block;
+            color: #172033;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .registration-number {
+            padding: 20px;
+            border-radius: 15px;
+            background: #EAF2FF;
+            border: 1px dashed #8BB5F5;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .registration-number span {
+            display: block;
+            font-size: 12px;
+            color: #54739E;
+            margin-bottom: 8px;
+        }
+
+        .registration-number strong {
+            display: block;
+            font-size: 23px;
+            font-weight: 800;
+            color: #1769E0;
+            letter-spacing: 1px;
+            overflow-wrap: anywhere;
+        }
+
+        .status-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px;
+            background: #FFF8E8;
+            border: 1px solid #F4DFAC;
+            border-radius: 14px;
+            margin-top: 25px;
+        }
+
+        .status-box i {
+            color: #D18A00;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .status-box strong {
+            display: block;
+            color: #8A5A00;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .status-box p {
+            color: #92713A;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .notice-box {
+            margin-top: 18px;
+            padding: 15px;
+            background: #F1F7FF;
+            border-radius: 12px;
+            color: #47658B;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .notice-box i {
+            color: #1769E0;
+            margin-right: 5px;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .confirmation-btn {
+            min-height: 49px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .confirmation-btn-primary {
+            background: #1769E0;
+            color: #fff;
+        }
+
+        .confirmation-btn-primary:hover {
+            background: #0D55BD;
+            transform: translateY(-2px);
+        }
+
+        .confirmation-btn-secondary {
+            background: #F0F4F9;
+            color: #123B70;
+        }
+
+        .confirmation-btn-secondary:hover {
+            background: #E3EBF5;
+            transform: translateY(-2px);
+        }
+
+        .confirmation-empty {
+            text-align: center;
+            padding: 55px 25px;
+        }
+
+        .confirmation-empty i {
+            font-size: 48px;
+            color: #A8B7CA;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-empty h2 {
+            color: #071A33;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-empty p {
+            color: #64748B;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-footer {
+            text-align: center;
+            color: #8A96A8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .confirmation-footer a {
+            color: #1769E0;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .confirmation-page {
+                padding: 30px 13px 55px;
+            }
+
+            .confirmation-brand {
+                margin-bottom: 23px;
+            }
+
+            .confirmation-brand img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .confirmation-header {
+                padding: 30px 20px;
+            }
+
+            .confirmation-body {
+                padding: 22px 17px;
+            }
+
+            .confirmation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+            }
+
+            .confirmation-btn {
+                width: 100%;
+            }
+
+            .registration-number strong {
+                font-size: 19px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="confirmation-page">
+
+        <div class="confirmation-container">
+
+            <!-- BRAND -->
+
+            <div class="confirmation-brand">
+
+                <img
+                    src="../assets/fluent_flow_original_blue (1).png"
+                    alt="FLUENT Flow Logo">
+
+                <h1></h1>
+
+                <p>Online English Academy</p>
+
+            </div>
+
+
+            <!-- RECEIPT / CONFIRMATION CARD -->
+
+            <section class="confirmation-card">
+
+                <!-- SUCCESS HEADER -->
+
+                <div class="confirmation-header" id="confirmationHeader">
+
+                    <div class="confirmation-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h2 id="confirmationTitle">
+                        Review Your Registration
+                    </h2>
+
+                    <p id="confirmationMessage">
+                        Please review your learning information before continuing.
+                    </p>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="confirmation-body" id="confirmationContent">
+
+                    <!-- REGISTRATION NUMBER -->
+
+                    <div
+                        class="registration-number"
+                        id="registrationNumberBox"
+                        hidden>
+
+                        <span>YOUR REGISTRATION NUMBER</span>
+
+                        <strong id="registrationId">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <!-- STUDENT INFORMATION -->
+
+                    <div class="confirmation-section">
+
+                        <h3 class="confirmation-section-title">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            Student Information
+                        </h3>
+
+                        <div class="confirmation-grid">
+
+                            <div class="confirmation-item">
+                                <span>Full Name</span>
+                                <strong id="studentName">Not provided</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Email Address</span>
+                                <strong id="studentEmail">Not provided</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Phone Number</span>
+                                <strong id="studentPhone">Not provided</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Payment Method</span>
+                                <strong id="paymentMethod">Not selected</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COURSE INFORMATION -->
+
+                    <div class="confirmation-section">
+
+                        <h3 class="confirmation-section-title">
+                            <i class="fa-solid fa-book-open"></i>
+                            Learning Information
+                        </h3>
+
+                        <div class="confirmation-grid">
+
+                            <div class="confirmation-item">
+                                <span>Selected Course</span>
+                                <strong id="courseName">Not selected</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>English Level</span>
+                                <strong id="englishLevel">Not selected</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Selected Teacher</span>
+                                <strong id="teacherName">Not selected</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Class Type</span>
+                                <strong id="classType">Not selected</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Preferred Schedule</span>
+                                <strong id="classSchedule">Not selected</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Learning Path</span>
+                                <strong id="learningPath">Not selected</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTRATION STATUS -->
+
+                    <div
+                        class="status-box"
+                        id="registrationStatus"
+                        hidden>
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <div>
+
+                            <strong>Registration Pending Review</strong>
+
+                            <p>
+                                Your registration request is saved locally in this browser.
+                                It has not yet been reviewed or confirmed by the academy.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <div
+                        class="confirmation-section"
+                        id="registrationDateSection"
+                        hidden>
+
+                        <h3 class="confirmation-section-title">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Registration Details
+                        </h3>
+
+                        <div class="confirmation-grid">
+
+                            <div class="confirmation-item">
+                                <span>Submission Date</span>
+                                <strong id="registrationDate">—</strong>
+                            </div>
+
+                            <div class="confirmation-item">
+                                <span>Registration Status</span>
+                                <strong>Pending</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TECHNICAL NOTICE -->
+
+                    <div
+                        class="notice-box"
+                        id="technicalNotice"
+                        hidden>
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        This is a local confirmation receipt. The website is not yet
+                        connected to a backend, database, email service, or real payment
+                        gateway. Your request has not been transmitted to the academy.
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="confirmation-actions" id="confirmationActions">
+
+                        <a
+                            href="payment.html"
+                            class="confirmation-btn confirmation-btn-primary"
+                            id="continueButton">
+
+                            Continue to Payment
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                        <a
+                            href="../index.html"
+                            class="confirmation-btn confirmation-btn-secondary">
+
+                            <i class="fa-solid fa-house"></i>
+
+                            Return to Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="confirmation-empty" id="emptyState" hidden>
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <h2>No Registration Information</h2>
+
+                    <p>
+                        We could not find your registration information.
+                        Please start by selecting your learning preferences.
+                    </p>
+
+                    <a
+                        href="class-selection.html"
+                        class="confirmation-btn confirmation-btn-primary">
+
+                        Start Registration
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <div class="confirmation-footer">
+
+                © <span id="currentYear"></span> FLUENT Flow.
+
+                All Rights Reserved.
+
+                <br><br>
+
+                Learn English. Build Confidence. Open Your World.
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         CONFIRMATION LOGIC
+    ========================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            "use strict";
+
+
+            /* =====================================
+               ELEMENTS
+            ===================================== */
+
+            const elements = {
+
+                title: document.getElementById("confirmationTitle"),
+
+                message: document.getElementById("confirmationMessage"),
+
+                content: document.getElementById("confirmationContent"),
+
+                empty: document.getElementById("emptyState"),
+
+                registrationNumberBox:
+                    document.getElementById("registrationNumberBox"),
+
+                registrationId:
+                    document.getElementById("registrationId"),
+
+                studentName:
+                    document.getElementById("studentName"),
+
+                studentEmail:
+                    document.getElementById("studentEmail"),
+
+                studentPhone:
+                    document.getElementById("studentPhone"),
+
+                paymentMethod:
+                    document.getElementById("paymentMethod"),
+
+                courseName:
+                    document.getElementById("courseName"),
+
+                englishLevel:
+                    document.getElementById("englishLevel"),
+
+                teacherName:
+                    document.getElementById("teacherName"),
+
+                classType:
+                    document.getElementById("classType"),
+
+                classSchedule:
+                    document.getElementById("classSchedule"),
+
+                learningPath:
+                    document.getElementById("learningPath"),
+
+                status:
+                    document.getElementById("registrationStatus"),
+
+                dateSection:
+                    document.getElementById("registrationDateSection"),
+
+                date:
+                    document.getElementById("registrationDate"),
+
+                notice:
+                    document.getElementById("technicalNotice"),
+
+                actions:
+                    document.getElementById("confirmationActions"),
+
+                continueButton:
+                    document.getElementById("continueButton")
+
+            };
+
+
+            /* =====================================
+               SAFE STORAGE
+            ===================================== */
+
+            function readStorage(key) {
+
+                try {
+
+                    const value = sessionStorage.getItem(key);
+
+                    return value ? JSON.parse(value) : null;
+
+                } catch (error) {
+
+                    console.error("Storage reading error:", error);
+
+                    return null;
+
+                }
+
+            }
+
+
+            /* =====================================
+               SAFE VALUE HELPERS
+            ===================================== */
+
+            function getValue(object, keys, fallback = "Not provided") {
+
+                if (!object || typeof object !== "object") {
+                    return fallback;
+                }
+
+                for (const key of keys) {
+
+                    const value = object[key];
+
+                    if (
+                        value !== undefined &&
+                        value !== null &&
+                        String(value).trim() !== ""
+                    ) {
+
+                        if (typeof value === "object") {
+
+                            return (
+                                value.name ||
+                                value.title ||
+                                value.label ||
+                                fallback
+                            );
+
+                        }
+
+                        return String(value);
+
+                    }
+
+                }
+
+                return fallback;
+
+            }
+
+
+            function setText(element, value) {
+
+                element.textContent = value;
+
+            }
+
+
+            function getStudent(registration) {
+
+                return (
+                    registration?.student ||
+                    registration?.user ||
+                    registration?.customer ||
+                    registration ||
+                    {}
+                );
+
+            }
+
+
+            function getCourse(selection, registration) {
+
+                return (
+
+                    getValue(registration, ["course", "courseName"], "") ||
+
+                    getValue(selection, ["course", "courseName"], "Not selected")
+
+                );
+
+            }
+
+
+            function getTeacher(selection, registration) {
+
+                return (
+
+                    getValue(registration, ["teacher", "teacherName"], "") ||
+
+                    getValue(selection, ["teacher", "teacherName"], "Not selected")
+
+                );
+
+            }
+
+
+            /* =====================================
+               LOAD DATA
+            ===================================== */
+
+            const selection = readStorage("fluentflow_selection");
+
+            const registration = readStorage("fluentflow_registration");
+
+            const params = new URLSearchParams(window.location.search);
+
+            const isSubmitted = params.get("submitted") === "1";
+
+
+            /* =====================================
+               EMPTY STATE
+            ===================================== */
+
+            if (isSubmitted && !registration) {
+
+                elements.content.hidden = true;
+
+                elements.empty.hidden = false;
+
+                elements.title.textContent = "Registration Not Found";
+
+                elements.message.textContent =
+                    "Your registration information could not be found in this browser.";
+
+                document.getElementById("confirmationHeader")
+                    .style.background = "linear-gradient(135deg, #071A33, #123B70)";
+
+                return;
+
+            }
+
+
+            if (!selection && !registration) {
+
+                elements.content.hidden = true;
+
+                elements.empty.hidden = false;
+
+                return;
+
+            }
+
+
+            /* =====================================
+               REGISTRATION RECEIPT
+            ===================================== */
+
+            if (isSubmitted && registration) {
+
+                const student = getStudent(registration);
+
+                elements.title.textContent =
+                    "Registration Request Received!";
+
+                elements.message.textContent =
+                    "Your registration details are displayed below. Please keep your registration number for reference.";
+
+
+                /* Registration Number */
+
+                const registrationId = getValue(
+                    registration,
+                    ["registrationId", "referenceId", "id"],
+                    "Not available"
+                );
+
+                elements.registrationNumberBox.hidden = false;
+
+                setText(elements.registrationId, registrationId);
+
+
+                /* Student Information */
+
+                setText(
+                    elements.studentName,
+                    getValue(student, ["fullName", "name", "studentName"])
+                );
+
+                setText(
+                    elements.studentEmail,
+                    getValue(student, ["email", "emailAddress"])
+                );
+
+                setText(
+                    elements.studentPhone,
+                    getValue(student, ["phone", "phoneNumber", "contact"])
+                );
+
+                setText(
+                    elements.paymentMethod,
+                    getValue(registration, ["paymentMethod", "method"], "Not selected")
+                );
+
+
+                /* Course Information */
+
+                setText(
+                    elements.courseName,
+                    getCourse(selection, registration)
+                );
+
+                setText(
+                    elements.englishLevel,
+                    getValue(
+                        selection,
+                        ["level", "englishLevel", "selectedLevel"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.teacherName,
+                    getTeacher(selection, registration)
+                );
+
+                setText(
+                    elements.classType,
+                    getValue(
+                        selection,
+                        ["classType", "type", "lessonType"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.classSchedule,
+                    getValue(
+                        selection,
+                        ["schedule", "time", "classTime", "preferredTime"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.learningPath,
+                    getValue(
+                        selection,
+                        ["learningPath", "path"],
+                        "Not selected"
+                    )
+                );
+
+
+                /* Registration Date */
+
+                const createdAt = registration.createdAt;
+
+                let formattedDate = "Not available";
+
+                if (createdAt) {
+
+                    const date = new Date(createdAt);
+
+                    if (!Number.isNaN(date.getTime())) {
+
+                        formattedDate = date.toLocaleString("en-US", {
+
+                            year: "numeric",
+
+                            month: "long",
+
+                            day: "numeric",
+
+                            hour: "2-digit",
+
+                            minute: "2-digit"
+
+                        });
+
+                    }
+
+                }
+
+                setText(elements.date, formattedDate);
+
+
+                /* Show Receipt Elements */
+
+                elements.status.hidden = false;
+
+                elements.dateSection.hidden = false;
+
+                elements.notice.hidden = false;
+
+
+                /* Remove Payment Action */
+
+                elements.continueButton.hidden = true;
+
+
+                /* Update Actions */
+
+                elements.actions.innerHTML = `
+
+                    <a
+                        href="../index.html"
+                        class="confirmation-btn confirmation-btn-primary">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Return to Home
+
+                    </a>
+
+                    <a
+                        href="login.html"
+                        class="confirmation-btn confirmation-btn-secondary">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Student Login
+
+                    </a>
+
+                `;
+
+
+            } else {
+
+
+                /* =================================
+                   PRE-PAYMENT REVIEW
+                ================================= */
+
+                elements.title.textContent =
+                    "Review Your Registration";
+
+                elements.message.textContent =
+                    "Please check your selected course and learning preferences before continuing.";
+
+
+                setText(
+                    elements.courseName,
+                    getValue(selection, ["course", "courseName"], "Not selected")
+                );
+
+                setText(
+                    elements.englishLevel,
+                    getValue(
+                        selection,
+                        ["level", "englishLevel", "selectedLevel"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.teacherName,
+                    getValue(selection, ["teacher", "teacherName"], "Not selected")
+                );
+
+                setText(
+                    elements.classType,
+                    getValue(
+                        selection,
+                        ["classType", "type", "lessonType"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.classSchedule,
+                    getValue(
+                        selection,
+                        ["schedule", "time", "classTime", "preferredTime"],
+                        "Not selected"
+                    )
+                );
+
+                setText(
+                    elements.learningPath,
+                    getValue(
+                        selection,
+                        ["learningPath", "path"],
+                        "Not selected"
+                    )
+                );
+
+
+                /* Student Details Not Available Yet */
+
+                setText(elements.studentName, "Provided during registration");
+
+                setText(elements.studentEmail, "Provided during registration");
+
+                setText(elements.studentPhone, "Provided during registration");
+
+                setText(elements.paymentMethod, "Select on next step");
+
+            }
+
+
+            /* =====================================
+               FOOTER YEAR
+            ===================================== */
+
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+        });
+
+    </script>
+
+</body>
+</html>
