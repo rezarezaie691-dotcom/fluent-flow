@@ -1,0 +1,948 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin"
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == "active";
+    }
+
+    function isActiveStudent() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "student"
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == "active";
+    }
+
+    function isActiveTeacher() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "teacher"
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == "active";
+    }
+
+    function isTeacherClassOwner(classId) {
+      return isActiveTeacher()
+        && exists(/databases/$(database)/documents/teacherClasses/$(classId))
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.teacherUid == request.auth.uid
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.status == "active";
+    }
+
+    function teacherRecordMatchesClass(classId, teacherId, course, level, classType, preferredTime) {
+      return isTeacherClassOwner(classId)
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.teacherId == teacherId
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.course == course
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.level == level
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.classType == classType
+        && get(/databases/$(database)/documents/teacherClasses/$(classId)).data.preferredTime == preferredTime;
+    }
+
+    function hasActiveClassRoster(classId, studentUid) {
+      let rosterPath = /databases/$(database)/documents/teacherStudents/$(classId + "__" + studentUid);
+      return exists(rosterPath)
+        && get(rosterPath).data.classId == classId
+        && get(rosterPath).data.studentUid == studentUid
+        && get(rosterPath).data.status == "active";
+    }
+
+    function isActiveClassMember(classId) {
+      return isActiveStudent()
+        && hasActiveClassRoster(classId, request.auth.uid);
+    }
+
+    function isTeacherSessionOwner(sessionId) {
+      return isActiveTeacher()
+        && exists(/databases/$(database)/documents/teacherSessions/$(sessionId))
+        && get(/databases/$(database)/documents/teacherSessions/$(sessionId)).data.teacherUid == request.auth.uid;
+    }
+
+    function isTeacherAssignmentOwner(assignmentId) {
+      return isActiveTeacher()
+        && exists(/databases/$(database)/documents/teacherAssignments/$(assignmentId))
+        && get(/databases/$(database)/documents/teacherAssignments/$(assignmentId)).data.teacherUid == request.auth.uid;
+    }
+
+    function validTeacherClass() {
+      return request.resource.data.keys().hasAll([
+          "classId", "teacherUid", "teacherId", "course", "level",
+          "classType", "preferredTime", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "classId", "teacherUid", "teacherId", "course", "level",
+          "classType", "preferredTime", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.classId is string
+        && request.resource.data.classId.size() > 0
+        && request.resource.data.classId.size() <= 1000
+        && request.resource.data.teacherUid is string
+        && request.resource.data.teacherUid.size() > 0
+        && request.resource.data.teacherId is string
+        && request.resource.data.teacherId.size() > 0
+        && request.resource.data.course is string
+        && request.resource.data.course.size() > 0
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.classType in ["group", "private"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.status == "active"
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTeacherRoster() {
+      return request.resource.data.keys().hasAll([
+          "classId", "teacherUid", "teacherId", "studentUid", "studentName",
+          "course", "level", "classType", "preferredTime", "status",
+          "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "classId", "teacherUid", "teacherId", "studentUid", "studentName",
+          "course", "level", "classType", "preferredTime", "status",
+          "createdAt", "updatedAt"
+        ])
+        && request.resource.data.classId is string
+        && request.resource.data.teacherUid is string
+        && request.resource.data.teacherId is string
+        && request.resource.data.studentUid is string
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() > 0
+        && request.resource.data.studentName.size() <= 150
+        && request.resource.data.course is string
+        && request.resource.data.course.size() > 0
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.classType in ["group", "private"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.status == "active"
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId))
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.teacherUid
+          == request.resource.data.teacherUid
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.teacherId
+          == request.resource.data.teacherId
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.course
+          == request.resource.data.course
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.level
+          == request.resource.data.level
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.classType
+          == request.resource.data.classType
+        && getAfter(/databases/$(database)/documents/teacherClasses/$(request.resource.data.classId)).data.preferredTime
+          == request.resource.data.preferredTime;
+    }
+
+    function validTeacherAssignment() {
+      return request.resource.data.keys().hasAll([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "description", "dueAt", "totalPoints", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "description", "dueAt", "totalPoints", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.teacherId
+        && request.resource.data.classId is string
+        && teacherRecordMatchesClass(
+          request.resource.data.classId,
+          request.resource.data.teacherId,
+          request.resource.data.course,
+          request.resource.data.level,
+          request.resource.data.classType,
+          request.resource.data.preferredTime
+        )
+        && request.resource.data.course is string
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.classType in ["group", "private"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.dueAt is string
+        && request.resource.data.dueAt.size() >= 10
+        && request.resource.data.dueAt.size() <= 40
+        && request.resource.data.totalPoints is int
+        && request.resource.data.totalPoints >= 1
+        && request.resource.data.totalPoints <= 100
+        && request.resource.data.status in ["published", "draft", "archived"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTeacherSession() {
+      return request.resource.data.keys().hasAll([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "startsAt", "durationMinutes", "meetingUrl", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "startsAt", "durationMinutes", "meetingUrl", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.teacherId
+        && request.resource.data.classId is string
+        && teacherRecordMatchesClass(
+          request.resource.data.classId,
+          request.resource.data.teacherId,
+          request.resource.data.course,
+          request.resource.data.level,
+          request.resource.data.classType,
+          request.resource.data.preferredTime
+        )
+        && request.resource.data.course is string
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.classType in ["group", "private"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.startsAt is string
+        && request.resource.data.startsAt.size() >= 10
+        && request.resource.data.startsAt.size() <= 40
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.durationMinutes >= 15
+        && request.resource.data.durationMinutes <= 240
+        && request.resource.data.meetingUrl is string
+        && request.resource.data.meetingUrl.size() <= 1000
+        && (
+          request.resource.data.meetingUrl == ""
+          || request.resource.data.meetingUrl.matches("^https?://.+")
+        )
+        && request.resource.data.status in ["scheduled", "completed", "cancelled"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTeacherResource() {
+      return request.resource.data.keys().hasAll([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "description", "url", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "description", "url", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.teacherId
+        && request.resource.data.classId is string
+        && teacherRecordMatchesClass(
+          request.resource.data.classId,
+          request.resource.data.teacherId,
+          request.resource.data.course,
+          request.resource.data.level,
+          request.resource.data.classType,
+          request.resource.data.preferredTime
+        )
+        && request.resource.data.course is string
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 1000
+        && request.resource.data.url.matches("^https?://.+")
+        && request.resource.data.status in ["active", "archived"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTeacherAnnouncement() {
+      return request.resource.data.keys().hasAll([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "message", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "teacherUid", "teacherId", "classId", "course", "level", "classType", "preferredTime",
+          "title", "message", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.teacherId
+        && request.resource.data.classId is string
+        && teacherRecordMatchesClass(
+          request.resource.data.classId,
+          request.resource.data.teacherId,
+          request.resource.data.course,
+          request.resource.data.level,
+          request.resource.data.classType,
+          request.resource.data.preferredTime
+        )
+        && request.resource.data.course is string
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.preferredTime is string
+        && request.resource.data.preferredTime.size() <= 20
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1500
+        && request.resource.data.status in ["active", "archived"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validStudentProfile(userId) {
+      return signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "fullName",
+          "email",
+          "phone",
+          "role",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "fullName",
+          "email",
+          "phone",
+          "role",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.phone is string
+        && request.resource.data.role == "student"
+        && request.resource.data.status == "active"
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validAdminTeacherAccount(userId) {
+      return isAdmin()
+        && request.auth.uid != userId
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "fullName",
+          "email",
+          "phone",
+          "role",
+          "status",
+          "teacherId",
+          "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "fullName",
+          "email",
+          "phone",
+          "role",
+          "status",
+          "teacherId",
+          "createdAt"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.fullName.size() <= 150
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.role == "teacher"
+        && request.resource.data.status in ["active", "inactive"]
+        && request.resource.data.teacherId is string
+        && request.resource.data.teacherId.size() > 0
+        && request.resource.data.teacherId.size() <= 80
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validSelfUpdate(userId) {
+      return signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["fullName", "phone"])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.fullName.size() <= 150
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40;
+    }
+
+    function validAdminStudentUpdate(userId) {
+      return isAdmin()
+        && resource.data.role == "student"
+        && resource.data.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == "student"
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["fullName", "phone", "status", "updatedAt"])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.fullName.size() <= 150
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.status in ["active", "inactive", "pending"]
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validEnrollment() {
+      return isActiveStudent()
+        && request.resource.data.keys().hasAll([
+          "studentId",
+          "studentName",
+          "studentEmail",
+          "studentPhone",
+          "additionalMessage",
+          "paymentMethod",
+          "transferService",
+          "transferReference",
+          "course",
+          "level",
+          "teacher",
+          "teacherId",
+          "classType",
+          "preferredTime",
+          "learningPath",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "studentId",
+          "studentName",
+          "studentEmail",
+          "studentPhone",
+          "additionalMessage",
+          "paymentMethod",
+          "transferService",
+          "transferReference",
+          "course",
+          "level",
+          "teacher",
+          "teacherId",
+          "classType",
+          "preferredTime",
+          "learningPath",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() >= 3
+        && request.resource.data.studentName.size() <= 150
+        && request.resource.data.studentEmail == request.auth.token.email
+        && request.resource.data.studentPhone is string
+        && request.resource.data.studentPhone.size() <= 40
+        && request.resource.data.additionalMessage is string
+        && request.resource.data.additionalMessage.size() <= 2000
+        && request.resource.data.paymentMethod in ["bank", "money-transfer", "cash"]
+        && request.resource.data.transferService is string
+        && (
+          request.resource.data.paymentMethod == "money-transfer"
+            ? request.resource.data.transferService in ["Western Union", "MoneyGram", "Other"]
+            : request.resource.data.transferService == ""
+        )
+        && request.resource.data.transferReference is string
+        && request.resource.data.transferReference.size() <= 200
+        && request.resource.data.course is string
+        && request.resource.data.course.size() > 0
+        && request.resource.data.course.size() <= 150
+        && request.resource.data.level in ["A1", "A2", "B1", "B2", "C1", "C2"]
+        && request.resource.data.teacher is string
+        && request.resource.data.teacher.size() > 0
+        && request.resource.data.teacher.size() <= 100
+        && request.resource.data.teacherId is string
+        && request.resource.data.teacherId.size() > 0
+        && request.resource.data.teacherId.size() <= 80
+        && request.resource.data.classType in ["group", "private"]
+        && request.resource.data.preferredTime in ["morning", "afternoon", "evening"]
+        && request.resource.data.learningPath is string
+        && request.resource.data.status == "pending"
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validAdminEnrollmentUpdate() {
+      return isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "paymentStatus", "updatedAt"])
+        && request.resource.data.status in ["pending", "approved", "rejected"]
+        && (
+          !("paymentStatus" in request.resource.data)
+          || request.resource.data.paymentStatus in ["pending", "verified", "rejected"]
+        )
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validTeacherProfile() {
+      return request.resource.data.keys().hasAll([
+          "name",
+          "title",
+          "specialty",
+          "category",
+          "experience",
+          "levels",
+          "about",
+          "imageUrl",
+          "skills",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name",
+          "title",
+          "specialty",
+          "category",
+          "experience",
+          "levels",
+          "about",
+          "imageUrl",
+          "imagePath",
+          "skills",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 3
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.specialty is string
+        && request.resource.data.specialty.size() > 0
+        && request.resource.data.specialty.size() <= 100
+        && request.resource.data.category in [
+          "speaking",
+          "ielts",
+          "grammar",
+          "business"
+        ]
+        && request.resource.data.experience is string
+        && request.resource.data.experience.size() <= 40
+        && request.resource.data.levels is string
+        && request.resource.data.levels.size() > 0
+        && request.resource.data.levels.size() <= 80
+        && request.resource.data.about is string
+        && request.resource.data.about.size() > 0
+        && request.resource.data.about.size() <= 2000
+        && request.resource.data.imageUrl is string
+        && request.resource.data.imageUrl.size() <= 500
+        && (
+          !("imagePath" in request.resource.data)
+          || (
+            request.resource.data.imagePath is string
+            && request.resource.data.imagePath.size() <= 500
+          )
+        )
+        && request.resource.data.skills is string
+        && request.resource.data.skills.size() <= 500
+        && request.resource.data.status in ["active", "inactive"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validCourse() {
+      return request.resource.data.keys().hasAll([
+          "title",
+          "category",
+          "description",
+          "levels",
+          "format",
+          "duration",
+          "icon",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "title",
+          "category",
+          "description",
+          "levels",
+          "format",
+          "duration",
+          "icon",
+          "imageUrl",
+          "imagePath",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.category is string
+        && request.resource.data.category.size() > 0
+        && request.resource.data.category.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 1500
+        && request.resource.data.levels is string
+        && request.resource.data.levels.size() > 0
+        && request.resource.data.levels.size() <= 80
+        && request.resource.data.format is string
+        && request.resource.data.format.size() > 0
+        && request.resource.data.format.size() <= 80
+        && request.resource.data.duration is string
+        && request.resource.data.duration.size() <= 80
+        && request.resource.data.icon is string
+        && request.resource.data.icon.size() <= 40
+        && (
+          !("imageUrl" in request.resource.data)
+          || (
+            request.resource.data.imageUrl is string
+            && request.resource.data.imageUrl.size() <= 500
+          )
+        )
+        && (
+          !("imagePath" in request.resource.data)
+          || (
+            request.resource.data.imagePath is string
+            && request.resource.data.imagePath.size() <= 500
+          )
+        )
+        && request.resource.data.status in ["active", "inactive"]
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validPublicSettings() {
+      return request.resource.data.keys().hasAll([
+          "contactEmail",
+          "contactPhone",
+          "announcementTitle",
+          "announcementText",
+          "announcementActive",
+          "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "contactEmail",
+          "contactPhone",
+          "announcementTitle",
+          "announcementText",
+          "announcementActive",
+          "updatedAt"
+        ])
+        && request.resource.data.contactEmail is string
+        && request.resource.data.contactEmail.size() <= 160
+        && request.resource.data.contactPhone is string
+        && request.resource.data.contactPhone.size() <= 40
+        && request.resource.data.announcementTitle is string
+        && request.resource.data.announcementTitle.size() <= 120
+        && request.resource.data.announcementText is string
+        && request.resource.data.announcementText.size() <= 500
+        && request.resource.data.announcementActive is bool
+        && (
+          !request.resource.data.announcementActive
+          || (
+            request.resource.data.announcementTitle.size() > 0
+            && request.resource.data.announcementText.size() > 0
+          )
+        )
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if validStudentProfile(userId)
+        || validAdminTeacherAccount(userId);
+      allow update: if validAdminStudentUpdate(userId)
+        || (isAdmin() && resource.data.role != "student")
+        || validSelfUpdate(userId);
+      allow delete: if isAdmin();
+    }
+
+    match /enrollments/{enrollmentId} {
+      allow get: if (isActiveStudent()
+          && resource.data.studentId == request.auth.uid)
+        || isAdmin();
+      allow list: if isAdmin();
+      allow create: if validEnrollment();
+      allow update: if validAdminEnrollmentUpdate();
+      allow delete: if false;
+    }
+
+    match /teachers/{teacherId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && validTeacherProfile()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && validTeacherProfile()
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /courses/{courseId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && validCourse()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && validCourse()
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if settingId == "public" || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && settingId == "public"
+        && validPublicSettings();
+      allow delete: if false;
+    }
+
+    match /teacherClasses/{classId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || isActiveClassMember(classId);
+      allow create, update: if isAdmin()
+        && validTeacherClass()
+        && request.resource.data.classId == classId;
+      allow delete: if isAdmin();
+    }
+
+    match /teacherStudents/{rosterId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (isActiveStudent() && resource.data.studentUid == request.auth.uid);
+      allow create, update: if isAdmin()
+        && validTeacherRoster()
+        && rosterId == request.resource.data.classId + "__" + request.resource.data.studentUid;
+      allow delete: if isAdmin();
+    }
+
+    match /teacherAssignments/{assignmentId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (
+          resource.data.status == "published"
+          && isActiveClassMember(resource.data.classId)
+        );
+      allow create: if isActiveTeacher()
+        && isTeacherClassOwner(request.resource.data.classId)
+        && validTeacherAssignment()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveTeacher()
+        && resource.data.teacherUid == request.auth.uid
+        && isTeacherClassOwner(resource.data.classId)
+        && validTeacherAssignment()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["title", "description", "dueAt", "totalPoints", "status", "updatedAt"]);
+      allow delete: if false;
+
+      match /submissions/{studentUid} {
+        function assignmentData() {
+          return get(/databases/$(database)/documents/teacherAssignments/$(assignmentId)).data;
+        }
+
+        function isAssignedStudent() {
+          return isActiveStudent()
+            && studentUid == request.auth.uid
+            && assignmentData().status == "published"
+            && isActiveClassMember(assignmentData().classId);
+        }
+
+        function validStudentSubmission() {
+          return request.resource.data.keys().hasAll([
+              "studentUid", "answer", "status", "submittedAt", "updatedAt"
+            ])
+            && request.resource.data.keys().hasOnly([
+              "studentUid", "answer", "status", "submittedAt", "updatedAt"
+            ])
+            && request.resource.data.studentUid == request.auth.uid
+            && request.resource.data.answer is string
+            && request.resource.data.answer.size() > 0
+            && request.resource.data.answer.size() <= 5000
+            && request.resource.data.status in ["submitted", "late"]
+            && request.resource.data.submittedAt == request.time
+            && request.resource.data.updatedAt == request.time;
+        }
+
+        allow get: if isAdmin()
+          || isTeacherAssignmentOwner(assignmentId)
+          || (studentUid == request.auth.uid && isAssignedStudent());
+        allow list: if isAdmin() || isTeacherAssignmentOwner(assignmentId);
+        allow create: if isAssignedStudent()
+          && validStudentSubmission();
+        allow update: if (
+            isAssignedStudent()
+            && resource.data.status != "graded"
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(["answer", "status", "submittedAt", "updatedAt"])
+            && validStudentSubmission()
+          )
+          || (
+            isTeacherAssignmentOwner(assignmentId)
+            && request.resource.data.studentUid == resource.data.studentUid
+            && request.resource.data.score is number
+            && request.resource.data.score >= 0
+            && request.resource.data.score <= assignmentData().totalPoints
+            && request.resource.data.feedback is string
+            && request.resource.data.feedback.size() <= 1000
+            && request.resource.data.status == "graded"
+            && request.resource.data.gradedAt == request.time
+            && request.resource.data.updatedAt == request.time
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(["score", "feedback", "status", "gradedAt", "updatedAt"])
+          );
+        allow delete: if false;
+      }
+    }
+
+    match /teacherSessions/{sessionId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (
+          resource.data.status == "scheduled"
+          && isActiveClassMember(resource.data.classId)
+        );
+      allow create: if isActiveTeacher()
+        && isTeacherClassOwner(request.resource.data.classId)
+        && validTeacherSession()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveTeacher()
+        && resource.data.teacherUid == request.auth.uid
+        && isTeacherClassOwner(resource.data.classId)
+        && validTeacherSession()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["title", "startsAt", "durationMinutes", "meetingUrl", "status", "updatedAt"]);
+      allow delete: if false;
+    }
+
+    match /teacherAttendance/{attendanceId} {
+      function attendanceSession() {
+        return get(/databases/$(database)/documents/teacherSessions/$(request.resource.data.sessionId)).data;
+      }
+
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (isActiveStudent() && resource.data.studentUid == request.auth.uid);
+      allow create: if isActiveTeacher()
+        && request.resource.data.teacherUid == request.auth.uid
+        && isTeacherSessionOwner(request.resource.data.sessionId)
+        && attendanceSession().classId == request.resource.data.classId
+        && request.resource.data.studentUid is string
+        && hasActiveClassRoster(request.resource.data.classId, request.resource.data.studentUid)
+        && exists(/databases/$(database)/documents/teacherStudents/$(request.resource.data.classId + "__" + request.resource.data.studentUid))
+        && get(/databases/$(database)/documents/teacherStudents/$(request.resource.data.classId + "__" + request.resource.data.studentUid)).data.teacherUid
+          == request.auth.uid
+        && get(/databases/$(database)/documents/teacherStudents/$(request.resource.data.classId + "__" + request.resource.data.studentUid)).data.studentName
+          == request.resource.data.studentName
+        && attendanceSession().status != "cancelled"
+        && request.resource.data.keys().hasAll([
+          "sessionId", "classId", "teacherUid", "studentUid", "studentName",
+          "status", "note", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "sessionId", "classId", "teacherUid", "studentUid", "studentName",
+          "status", "note", "createdAt", "updatedAt"
+        ])
+        && attendanceId == request.resource.data.sessionId + "__" + request.resource.data.studentUid
+        && request.resource.data.studentName is string
+        && request.resource.data.status in ["present", "late", "absent"]
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 300
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isActiveTeacher()
+        && resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherUid == request.auth.uid
+        && isTeacherSessionOwner(resource.data.sessionId)
+        && request.resource.data.sessionId == resource.data.sessionId
+        && request.resource.data.classId == resource.data.classId
+        && request.resource.data.studentUid == resource.data.studentUid
+        && get(/databases/$(database)/documents/teacherSessions/$(resource.data.sessionId)).data.classId
+          == resource.data.classId
+        && get(/databases/$(database)/documents/teacherSessions/$(resource.data.sessionId)).data.status
+          != "cancelled"
+        && hasActiveClassRoster(resource.data.classId, resource.data.studentUid)
+        && get(/databases/$(database)/documents/teacherStudents/$(resource.data.classId + "__" + resource.data.studentUid)).data.studentName
+          == request.resource.data.studentName
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 150
+        && request.resource.data.status in ["present", "late", "absent"]
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 300
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "note", "studentName", "updatedAt"]);
+      allow delete: if false;
+    }
+
+    match /teacherResources/{resourceId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (
+          resource.data.status == "active"
+          && isActiveClassMember(resource.data.classId)
+        );
+      allow create: if isActiveTeacher()
+        && isTeacherClassOwner(request.resource.data.classId)
+        && validTeacherResource()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveTeacher()
+        && resource.data.teacherUid == request.auth.uid
+        && isTeacherClassOwner(resource.data.classId)
+        && validTeacherResource()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["title", "description", "url", "status", "updatedAt"]);
+      allow delete: if false;
+    }
+
+    match /teacherAnnouncements/{announcementId} {
+      allow read: if isAdmin()
+        || (isActiveTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (
+          resource.data.status == "active"
+          && isActiveClassMember(resource.data.classId)
+        );
+      allow create: if isActiveTeacher()
+        && isTeacherClassOwner(request.resource.data.classId)
+        && validTeacherAnnouncement()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveTeacher()
+        && resource.data.teacherUid == request.auth.uid
+        && isTeacherClassOwner(resource.data.classId)
+        && validTeacherAnnouncement()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["title", "message", "status", "updatedAt"]);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

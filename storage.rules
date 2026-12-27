@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function hasActiveAdminProfile(profile) {
+      return profile.role == "admin" && profile.status == "active";
+    }
+
+    function isActiveAdmin() {
+      return request.auth != null
+        && hasActiveAdminProfile(firestore.get(
+          /databases/(default)/documents/users/$(request.auth.uid)
+        ).data);
+    }
+
+    match /academy/{entityType}/{imageId}/{fileName} {
+      allow read: if entityType in ["teachers", "courses"];
+      allow create, update: if entityType in ["teachers", "courses"]
+        && isActiveAdmin()
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches("image/(jpeg|png|webp)");
+      allow delete: if entityType in ["teachers", "courses"]
+        && isActiveAdmin();
+    }
+  }
+}

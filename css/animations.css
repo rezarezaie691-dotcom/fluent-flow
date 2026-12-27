@@ -1,0 +1,255 @@
+/* =====================================================
+   FLUENT FLOW | ANIMATIONS
+===================================================== */
+
+
+/* PRELOADER */
+
+@keyframes loadingLine {
+
+    0% {
+        left: -50%;
+    }
+
+    100% {
+        left: 110%;
+    }
+
+}
+
+
+/* HERO FLOATING */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-14px);
+    }
+
+}
+
+
+.floating-card-top {
+
+    animation: floating 5s ease-in-out infinite;
+
+}
+
+
+.floating-card-bottom {
+
+    animation: floating 5s ease-in-out infinite;
+
+    animation-delay: 1s;
+
+}
+
+
+.level-circle {
+
+    animation: floating 6s ease-in-out infinite;
+
+}
+
+
+/* HERO GLOW */
+
+@keyframes pulseGlow {
+
+    0%, 100% {
+        opacity: .5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+}
+
+
+.hero-image-glow {
+
+    animation: pulseGlow 5s ease-in-out infinite;
+
+}
+
+
+/* REVEAL */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+
+.reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* REVEAL DIRECTION */
+
+.hero-content.reveal {
+
+    transform: translateX(-35px);
+
+}
+
+
+.hero-visual.reveal {
+
+    transform: translateX(35px);
+
+}
+
+
+.hero-content.reveal.visible,
+.hero-visual.reveal.visible {
+
+    transform: translateX(0);
+
+}
+
+
+/* COURSE ANIMATION */
+
+.course-card {
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+
+.course-card.course-hidden {
+
+    display: none;
+
+}
+
+
+/* NOTIFICATION */
+
+@keyframes slideIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(35px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* BUTTON ANIMATION */
+
+.btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.btn::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    transition: .6s;
+
+}
+
+
+.btn:hover::after {
+
+    left: 100%;
+
+}
+
+
+/* CARD HOVER */
+
+.course-card,
+.teacher-card,
+.testimonial-card,
+.step-card {
+
+    will-change: transform;
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+
+    }
+
+    .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}

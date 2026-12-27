@@ -1,0 +1,993 @@
+/* =====================================================
+   FLUENT FLOW | RESPONSIVE DESIGN
+===================================================== */
+
+
+/* =====================================================
+   LARGE SCREENS
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .container {
+
+        width: min(90%, 1300px);
+
+    }
+
+    .hero h1 {
+
+        font-size: 72px;
+
+    }
+
+}
+
+
+/* =====================================================
+   LAPTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .hero-container {
+
+        gap: 40px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 52px;
+
+    }
+
+    .about-container {
+
+        gap: 55px;
+
+    }
+
+    .faq-container {
+
+        gap: 45px;
+
+    }
+
+    .footer-main {
+
+        gap: 30px;
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .section-padding {
+
+        padding: 85px 0;
+
+    }
+
+
+    /* HEADER */
+
+    .header-container {
+
+        min-height: 75px;
+
+    }
+
+    .navigation {
+
+        position: fixed;
+
+        top: 75px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: var(--white);
+
+        padding: 25px;
+
+        box-shadow: var(--shadow);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: translateY(-15px);
+
+        transition: .3s ease;
+
+        z-index: 999;
+
+    }
+
+    .navigation.active {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+
+    }
+
+    .nav-list {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+    .nav-link {
+
+        display: block;
+
+        width: 100%;
+
+        font-size: 15px;
+
+    }
+
+    .menu-toggle {
+
+        display: flex;
+
+    }
+
+
+    /* MOBILE MENU ICON */
+
+    .menu-toggle.active span:nth-child(1) {
+
+        transform: translateY(7px) rotate(45deg);
+
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+
+        opacity: 0;
+
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+
+        transform: translateY(-7px) rotate(-45deg);
+
+    }
+
+    .menu-toggle span {
+
+        transition: .3s ease;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        padding-top: 140px;
+
+    }
+
+    .hero-container {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        gap: 60px;
+
+    }
+
+    .hero-content {
+
+        max-width: 750px;
+
+        margin: auto;
+
+    }
+
+    .hero-description {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .hero-buttons {
+
+        justify-content: center;
+
+    }
+
+    .hero-social-proof {
+
+        justify-content: center;
+
+    }
+
+    .hero-visual {
+
+        max-width: 600px;
+
+        width: 100%;
+
+        margin: auto;
+
+    }
+
+    .hero-image {
+
+        height: 450px;
+
+    }
+
+    .hero-bottom {
+
+        margin-top: 60px;
+
+    }
+
+
+    /* STATISTICS */
+
+    .statistics-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .stat-card:nth-child(2) {
+
+        border-right: none;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+    }
+
+    .about-visual {
+
+        max-width: 650px;
+
+        margin: auto;
+
+        width: 100%;
+
+    }
+
+
+    /* COURSES */
+
+    .courses-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    /* PLACEMENT */
+
+    .placement-container {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding: 50px 35px;
+
+        gap: 20px;
+
+    }
+
+    .placement-features {
+
+        justify-content: center;
+
+    }
+
+
+    /* TEACHERS */
+
+    .teachers-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    /* STEPS */
+
+    .steps-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    /* TESTIMONIALS */
+
+    .testimonials-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    /* FAQ */
+
+    .faq-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+
+    /* CONTACT */
+
+    .contact-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer-main {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .section-padding {
+
+        padding: 70px 0;
+
+    }
+
+
+    /* HEADER */
+
+    .header-actions {
+
+        gap: 12px;
+
+    }
+
+    .logo img {
+
+        width: 130px;
+
+        height: 55px;
+
+    }
+
+    .login-btn {
+
+        display: none;
+
+    }
+
+    .header-register {
+
+        display: none;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        padding: 125px 0 50px;
+
+        min-height: auto;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(36px, 8vw, 48px);
+
+        letter-spacing: -1px;
+
+    }
+
+    .hero-description {
+
+        font-size: 13px;
+
+    }
+
+    .hero-image {
+
+        height: 400px;
+
+        border-radius: 120px 120px 25px 25px;
+
+    }
+
+    .floating-card {
+
+        padding: 12px;
+
+    }
+
+    .floating-card-top {
+
+        left: -10px;
+
+    }
+
+    .floating-card-bottom {
+
+        right: -10px;
+
+    }
+
+    .floating-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .hero-bottom {
+
+        margin-top: 50px;
+
+    }
+
+
+    /* STATISTICS */
+
+    .statistics {
+
+        padding: 25px 0;
+
+    }
+
+    .statistics-grid {
+
+        gap: 10px;
+
+    }
+
+    .stat-card {
+
+        justify-content: flex-start;
+
+        padding: 12px 5px;
+
+        gap: 10px;
+
+    }
+
+    .stat-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        font-size: 16px;
+
+    }
+
+    .stat-card h3 {
+
+        font-size: 22px;
+
+    }
+
+    .stat-card p {
+
+        font-size: 9px;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-image-main img {
+
+        height: 380px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 34px;
+
+    }
+
+    .about-features {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* HEADINGS */
+
+    .section-heading {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    /* COURSES */
+
+    .courses-grid {
+
+        gap: 18px;
+
+    }
+
+    .course-content {
+
+        padding: 17px;
+
+    }
+
+    .course-image {
+
+        height: 170px;
+
+    }
+
+    .course-content h3 {
+
+        font-size: 16px;
+
+    }
+
+    .course-content > p {
+
+        font-size: 11px;
+
+    }
+
+
+    /* PLACEMENT */
+
+    .placement-container {
+
+        padding: 40px 22px;
+
+    }
+
+    .placement-content h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    /* TEACHERS */
+
+    .teacher-image {
+
+        height: 270px;
+
+    }
+
+
+    /* TESTIMONIALS */
+
+    .testimonials-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* CTA */
+
+    .cta-content h2 {
+
+        font-size: 35px;
+
+    }
+
+
+    /* CONTACT */
+
+    .contact-info,
+    .contact-form {
+
+        padding: 28px 22px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer-main {
+
+        gap: 35px;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .container {
+
+        width: 90%;
+
+    }
+
+
+    /* HERO */
+
+    .hero h1 {
+
+        font-size: 37px;
+
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .hero-buttons .btn {
+
+        width: 100%;
+
+    }
+
+    .hero-image {
+
+        height: 330px;
+
+    }
+
+    .floating-card-top {
+
+        top: 35px;
+
+    }
+
+    .floating-card-bottom {
+
+        bottom: 25px;
+
+    }
+
+    .floating-card strong {
+
+        font-size: 11px;
+
+    }
+
+    .floating-card span {
+
+        font-size: 9px;
+
+    }
+
+
+    /* STATISTICS */
+
+    .statistics-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .stat-card {
+
+        border: none;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-image-main img {
+
+        height: 300px;
+
+    }
+
+    .about-experience-card {
+
+        bottom: 35px;
+
+        right: 0;
+
+        padding: 12px;
+
+    }
+
+
+    /* COURSES */
+
+    .courses-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .course-image {
+
+        height: 220px;
+
+    }
+
+    .course-content {
+
+        padding: 22px;
+
+    }
+
+
+    /* TEACHERS */
+
+    .teachers-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .teacher-image {
+
+        height: 340px;
+
+    }
+
+
+    /* STEPS */
+
+    .steps-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* PLACEMENT */
+
+    .placement-content h2 {
+
+        font-size: 28px;
+
+    }
+
+    .placement-visual {
+
+        height: 250px;
+
+    }
+
+    .level-circle {
+
+        width: 175px;
+
+        height: 175px;
+
+    }
+
+
+    /* CTA */
+
+    .cta-content h2 {
+
+        font-size: 29px;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer-main {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .footer-bottom-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+
+    }
+
+
+    /* NOTIFICATIONS */
+
+    .notification-container {
+
+        right: 5%;
+
+        left: 5%;
+
+        top: 90px;
+
+    }
+
+    .notification {
+
+        min-width: 0;
+
+        width: 100%;
+
+    }
+
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+
+        width: 42px;
+
+        height: 42px;
+
+        right: 18px;
+
+        bottom: 18px;
+
+    }
+
+}
+
+
+/* =====================================================
+   RTL RESPONSIVE
+===================================================== */
+
+[dir="rtl"] .navigation {
+
+    text-align: right;
+
+}
+
+[dir="rtl"] .nav-list {
+
+    align-items: flex-start;
+
+}
+
+[dir="rtl"] .stat-card {
+
+    border-right: none;
+
+    border-left: 1px solid var(--border);
+
+}
+
+[dir="rtl"] .stat-card:last-child {
+
+    border-left: none;
+
+}
+
+[dir="rtl"] .floating-card-top {
+
+    right: -10px;
+
+    left: auto;
+
+}
+
+[dir="rtl"] .floating-card-bottom {
+
+    left: -10px;
+
+    right: auto;
+
+}
+
+[dir="rtl"] .about-experience-card {
+
+    left: 0;
+
+    right: auto;
+
+}
+
+[dir="rtl"] .notification-container {
+
+    right: 5%;
+
+    left: 5%;
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-content.reveal,
+    .hero-visual.reveal {
+
+        transform: translateY(25px);
+
+    }
+
+    .hero-content.reveal.visible,
+    .hero-visual.reveal.visible {
+
+        transform: translateY(0);
+
+    }
+
+}

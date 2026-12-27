@@ -1,0 +1,78 @@
+body.has-site-shell {
+    padding-top: 40px;
+}
+
+.has-site-shell .header-container {
+    width: min(94%, 1300px);
+}
+
+.has-site-shell .header-actions {
+    gap: 18px;
+}
+
+.has-site-shell .login-btn {
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.has-site-shell .footer .container {
+    width: min(90%, 1300px);
+}
+
+.has-site-shell .selection-page-progress {
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.has-site-shell .header-register {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.site-announcement {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 20px;
+    background: linear-gradient(105deg, #10233b, #294765);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.site-announcement strong {
+    color: #e6ca8d;
+}
+
+.footer-contact {
+    display: grid;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.footer-contact[hidden],
+.footer-contact a[hidden] {
+    display: none !important;
+}
+
+.footer-contact a {
+    color: inherit;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.footer-contact a:hover {
+    color: #e6ca8d;
+}
+
+@media (max-width: 640px) {
+    .site-announcement {
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 16px;
+    }
+}
